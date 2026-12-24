@@ -1,0 +1,80 @@
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group:disabled {
+  opacity: 0.45;
+}
+
+.keys {
+  display: flex;
+  gap: 3px;
+  padding: 4px 4px 7px;
+  border-radius: 8px;
+  background: var(--soot);
+  box-shadow: inset 0 2px 5px #000;
+}
+
+.key {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.group:disabled .key {
+  cursor: not-allowed;
+}
+
+.cap {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 4px 8px 9px;
+  border-radius: 5px;
+  background: linear-gradient(#f6f8f3, #cfd4cd);
+  color: var(--soot);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow:
+    0 4px 0 #8b918a,
+    inset 0 1px 0 #fff;
+  transition:
+    translate 70ms,
+    box-shadow 70ms;
+}
+
+/* The lamp at the foot of each key */
+.cap::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #99a098;
+}
+
+.key input:checked + .cap {
+  translate: 0 3px;
+  background: linear-gradient(#d9ddd6, #e6eae3);
+  box-shadow:
+    0 1px 0 #8b918a,
+    inset 0 2px 4px rgb(0 0 0 / 0.3);
+}
+
+.key input:checked + .cap::after {
+  background: var(--tomato);
+  box-shadow: 0 0 6px var(--tomato);
+}
+
+.key input:focus-visible + .cap {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

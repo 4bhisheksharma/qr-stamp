@@ -1,0 +1,139 @@
+.machine {
+  position: relative;
+  width: min(1280px, 100% - 48px);
+  margin: 28px auto 56px;
+  padding: 0 20px 18px;
+  border-radius: 44px 44px 16px 16px;
+  background: linear-gradient(
+    90deg,
+    var(--enamel-dark),
+    var(--enamel-light) 1.5%,
+    var(--enamel) 5% 94%,
+    var(--enamel-dark)
+  );
+  box-shadow:
+    0 0 0 5px #a9afa8,
+    0 0 0 7px #5e645d,
+    0 30px 50px rgb(0 0 0 / 0.55);
+}
+
+/* Feet */
+.machine::before,
+.machine::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 7px);
+  width: 90px;
+  height: 18px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(#59605a, var(--soot));
+}
+
+.machine::before {
+  left: 60px;
+}
+
+.machine::after {
+  right: 60px;
+}
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  grid-template-areas:
+    'display panels'
+    'edit panels'
+    'output output';
+  grid-template-rows: auto 1fr auto;
+  gap: 16px 24px;
+}
+
+.display {
+  grid-area: display;
+}
+
+.edit {
+  grid-area: edit;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* A speaker grille takes up whatever height the panels beside it leave over. */
+.grille {
+  flex: 1;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle, var(--soot) 0 3px, transparent 3.6px) 50% 50% / 14px 14px,
+    var(--enamel-dark);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.4),
+    0 1px 0 var(--enamel-light);
+}
+
+.panels {
+  grid-area: panels;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 0 28px;
+}
+
+.plate {
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .front {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'display' 'edit' 'panels' 'output';
+    grid-template-rows: none;
+  }
+
+  .grille {
+    display: none;
+  }
+
+  /* The screen stays in view while the controls scroll beneath it. */
+  .display {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 -20px;
+    padding: 10px 20px;
+    background: linear-gradient(
+      90deg,
+      var(--enamel-dark),
+      var(--enamel-light) 1.5%,
+      var(--enamel) 5% 94%,
+      var(--enamel-dark)
+    );
+    box-shadow: 0 8px 10px -8px rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (max-width: 680px) {
+  .machine {
+    width: 100%;
+    margin: 0;
+    padding: 0 14px 18px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .machine::before,
+  .machine::after {
+    content: none;
+  }
+
+  .display {
+    margin: 0 -14px;
+    padding: 8px 14px;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

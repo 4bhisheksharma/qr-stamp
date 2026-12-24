@@ -1,0 +1,36 @@
+.field {
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 4px solid;
+  border-color: #eef1ec #a9afa8 #8b918a #dfe3dc;
+  border-radius: 8px;
+  background: var(--tube);
+  color: var(--phosphor);
+  font: 1rem/1.3 var(--font-body);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
+}
+
+.input::placeholder {
+  color: #5fa87a;
+  opacity: 1;
+}
+
+.input[aria-invalid='true'] {
+  color: #ff9d8a;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.hint[data-invalid='true'] {
+  color: #8a1a0f;
+  font-weight: 700;
+}

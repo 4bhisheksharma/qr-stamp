@@ -1,0 +1,79 @@
+.marquee {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 32px;
+  margin: 0 -20px 22px;
+  padding: 26px 40px 28px;
+  border-radius: 44px 44px 0 0;
+  background: linear-gradient(#dd4636, var(--tomato) 50%, #b52b1e);
+  border-bottom: 5px solid #a9afa8;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.35);
+}
+
+/* Two rows of bulbs. Each layer lights every other bulb, and they take turns. */
+.marquee::before,
+.marquee::after {
+  --row: 32px;
+  content: '';
+  position: absolute;
+  inset: 9px 44px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--bulb) 0 4px, rgb(255 214 120 / 0.55) 5px, transparent 9px) 0 0 /
+      var(--row) 18px repeat-x,
+    radial-gradient(circle, var(--bulb) 0 4px, rgb(255 214 120 / 0.55) 5px, transparent 9px) 0
+      100% / var(--row) 18px repeat-x;
+  animation: chase 1.8s steps(1) infinite;
+}
+
+.marquee::before {
+  background-position:
+    16px 0,
+    16px 100%;
+  animation-delay: -0.9s;
+}
+
+@keyframes chase {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.name {
+  margin: 0;
+  color: #fff;
+  font: 400 clamp(2.25rem, 6vw, 4rem) / 1.1 var(--font-sign);
+  text-shadow:
+    0 2px 0 #7a170e,
+    0 4px 0 #7a170e,
+    0 6px 0 #5e1009;
+}
+
+.tagline {
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .marquee {
+    margin: 0 -14px 8px;
+    padding: 24px 20px 26px;
+    border-radius: 0;
+  }
+
+  .marquee::before,
+  .marquee::after {
+    inset: 5px 12px;
+  }
+
+  .tagline {
+    font-size: 0.8125rem;
+  }
+}

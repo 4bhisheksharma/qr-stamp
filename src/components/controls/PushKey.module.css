@@ -1,0 +1,41 @@
+.key {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    translate 70ms,
+    box-shadow 70ms;
+}
+
+.plain {
+  background: linear-gradient(#f6f8f3, #cfd4cd);
+  color: var(--soot);
+  box-shadow:
+    0 4px 0 #7f867d,
+    0 6px 6px rgb(0 0 0 / 0.3);
+}
+
+.hot {
+  background: linear-gradient(#e2503f, #c93324);
+  color: #fff;
+  box-shadow:
+    0 4px 0 #7d1a10,
+    0 6px 6px rgb(0 0 0 / 0.3);
+}
+
+.key:active:not(:disabled) {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 #4c514b;
+}
+
+.key:disabled {
+  color: #6f766d;
+  cursor: not-allowed;
+}

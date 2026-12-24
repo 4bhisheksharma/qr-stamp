@@ -1,0 +1,25 @@
+:root {
+  --wall: #371a33;
+  --wall-ring: #4a2544;
+  --wall-dot: #5d3055;
+
+  --enamel: #b4cf9f;
+  --enamel-light: #d3e5c3;
+  --enamel-dark: #92b07d;
+  --enamel-deep: #4f6b40;
+
+  --tomato: #cf3426;
+  --tomato-dark: #972016;
+  --teal: #276675;
+  --bulb: #fff0c2;
+  --bulb-off: #e9a23c;
+
+  --soot: #211a20;
+  --tube: #0b1812;
+  --phosphor: #8dffb2;
+  --focus: #1d3fd1;
+
+  --font-sign: 'Chango', sans-serif;
+  --font-body: 'B612 Mono', ui-monospace, monospace;
+  --font-readout: 'VT323', ui-monospace, monospace;
+}
