@@ -57,7 +57,7 @@ export interface SheetSettings {
 export const DEFAULT_SETTINGS: Settings = {
   text: 'https://example.com',
   detail: 'standard',
-  art: 'lava',
+  art: 'dunes',
   uploadIndex: -1,
   zoom: 1,
   panX: 0,
@@ -70,13 +70,12 @@ export const DEFAULT_SETTINGS: Settings = {
   dotSize: 0.82,
   minDot: 0.46,
   spotlight: true,
-  spotWidth: 0.6,
-  spotHeight: 0.6,
+  spotSize: 0.6,
   spotDots: 0.7,
   frame: 'stamp',
   paper: '#ffffff',
-  caption: 'scan for a surprise',
-  price: '25c',
+  caption: 'Scan to visit',
+  price: '25¢',
   perforation: 9,
 }
 

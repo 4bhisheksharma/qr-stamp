@@ -19,15 +19,15 @@ interface FrameStyle {
 export const FRAME_STYLES: Record<FrameId, FrameStyle> = {
   stamp: {
     edge: 30,
-    border: { inset: 27, lineWidth: 3, radius: 5 },
+    border: { inset: 28, lineWidth: 1.5, radius: 3 },
     paperRadius: 0,
     perforated: true,
     hasFooter: true,
   },
   card: {
     edge: 6,
-    border: { inset: 3, lineWidth: 6, radius: 39 },
-    paperRadius: 42,
+    border: { inset: 1.5, lineWidth: 3, radius: 34.5 },
+    paperRadius: 36,
     perforated: false,
     hasFooter: true,
   },

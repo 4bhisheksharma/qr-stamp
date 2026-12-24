@@ -41,7 +41,7 @@ describe('studio history', () => {
     studio().undo()
     expect(studio().uploads[settings().uploadIndex].width).toBe(4)
     studio().undo()
-    expect(settings().art).toBe('lava')
+    expect(settings().art).toBe('dunes')
   })
 })
 

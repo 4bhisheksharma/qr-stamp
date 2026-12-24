@@ -1,0 +1,66 @@
+.dialog {
+  width: min(660px, 100% - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 22px;
+  border: 0;
+  border-radius: 14px;
+  color: inherit;
+  box-shadow: 0 24px 64px rgb(22 25 29 / 0.3);
+}
+
+.dialog::backdrop {
+  background: rgb(22 25 29 / 0.45);
+}
+
+.title {
+  margin-bottom: 16px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.options {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.warning {
+  color: var(--bad);
+  font-weight: 500;
+}
+
+.page {
+  width: 100%;
+  height: min(360px, 60dvh);
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--field);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .dialog {
+    padding: 16px;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .page {
+    height: min(170px, 24dvh);
+  }
+}

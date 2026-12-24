@@ -1,0 +1,49 @@
+.track {
+  display: flex;
+  height: var(--control);
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--field);
+}
+
+.option {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 120ms;
+}
+
+.option:hover .face {
+  color: var(--ink);
+}
+
+.option input:checked + .face {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(22 25 29 / 0.16);
+}
+
+.option input:focus-visible + .face {
+  outline: 2px solid var(--focus);
+}
+
+fieldset:disabled .track {
+  opacity: 0.4;
+}
+
+fieldset:disabled .option {
+  cursor: not-allowed;
+}

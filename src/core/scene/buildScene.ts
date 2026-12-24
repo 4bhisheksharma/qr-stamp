@@ -122,19 +122,19 @@ function footerOps(
   { ink, frame }: SceneSettings,
   layout: SceneLayout,
 ) {
-  const { code, module, width, height } = layout
+  const { code, module, height } = layout
   const top = code.y + code.height + module * QUIET_MODULES
   const middle = (top + height - FRAME_STYLES[frame].edge) / 2
   // Capital letters are roughly 0.7 of the font size tall.
   const baseline = (size: number) => middle + size * 0.35
-  const left = 60
-  const right = width - 60
+  const left = code.x
+  const right = code.x + code.width
   const ops: DrawOp[] = []
 
   let priceWidth = 0
   if (price) {
     const font = PRINT_FONTS.price
-    const size = fitText(price, font, 62, 210)
+    const size = fitText(price, font, 64, 210)
     priceWidth = measure(price, font, size) + 24
     ops.push({
       kind: 'text',
@@ -148,7 +148,7 @@ function footerOps(
   }
   if (caption) {
     const font = PRINT_FONTS.caption
-    const size = fitText(caption, font, 30, right - left - priceWidth)
+    const size = fitText(caption, font, 32, right - left - priceWidth)
     ops.push({
       kind: 'text',
       text: caption,

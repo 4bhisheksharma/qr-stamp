@@ -1,0 +1,36 @@
+.field {
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  height: var(--control);
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.input:focus {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.error {
+  margin-top: 5px;
+  color: var(--bad);
+}
+
+/* iOS zooms the page when a focused field is smaller than 16px. */
+@media (pointer: coarse) {
+  .input {
+    font-size: 16px;
+  }
+}

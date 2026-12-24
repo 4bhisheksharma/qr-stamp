@@ -1,0 +1,27 @@
+.area {
+  position: fixed;
+  inset: 68px 0 auto;
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.notice {
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  box-shadow: 0 8px 24px rgb(22 25 29 / 0.25);
+  animation: arrive 160ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    translate: 0 -8px;
+    opacity: 0;
+  }
+}

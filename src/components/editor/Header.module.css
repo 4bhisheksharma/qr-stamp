@@ -1,0 +1,28 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.name {
+  margin: 0 auto 0 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.header > :last-child {
+  margin-left: 8px;
+}
+
+@media (max-width: 1099px), (max-height: 599px) {
+  .header {
+    height: 50px;
+    padding: 0 12px;
+  }
+}

@@ -14,9 +14,9 @@ export const DETAILS = [
 ] as const satisfies readonly Option<string>[]
 
 export const SAMPLES = [
-  { value: 'lava', label: 'Lava' },
-  { value: 'disco', label: 'Disco' },
-  { value: 'orbit', label: 'Orbit' },
+  { value: 'dunes', label: 'Dunes' },
+  { value: 'bloom', label: 'Bloom' },
+  { value: 'tide', label: 'Tide' },
 ] as const satisfies readonly Option<string>[]
 
 export const SHAPES = [
@@ -33,7 +33,7 @@ export const FRAMES = [
 ] as const satisfies readonly Option<string>[]
 
 export const INKS = [
-  { value: '#1b1a1f', label: 'Soot' },
+  { value: '#1b1a1f', label: 'Black' },
   { value: '#1c2f7a', label: 'Navy' },
   { value: '#7d1128', label: 'Oxblood' },
   { value: '#12492f', label: 'Forest' },
@@ -52,7 +52,7 @@ export const FORMATS = [
   { value: 'png', label: 'PNG' },
   { value: 'svg', label: 'SVG' },
   { value: 'copy', label: 'Copy' },
-  { value: 'sheet', label: 'Sheet' },
+  { value: 'sheet', label: 'Print' },
 ] as const satisfies readonly Option<string>[]
 
 export const SCALES = [
@@ -68,7 +68,7 @@ export const PAGE_SIZES = [
 
 export const SHEET_LAYOUTS = [
   { value: 'full', label: 'Full sheet' },
-  { value: 'single', label: 'One only' },
+  { value: 'single', label: 'Single' },
 ] as const satisfies readonly Option<string>[]
 
 /** Printed width of one piece, in millimetres. */
@@ -95,29 +95,28 @@ const signed = (value: number) => {
 
 export const RANGES = {
   zoom: { label: 'Zoom', min: 1, max: 3, step: 0.02, format: (v) => `${v.toFixed(1)}x` },
-  panX: { label: 'Left / right', min: -1, max: 1, step: 0.02, format: signed },
-  panY: { label: 'Up / down', min: -1, max: 1, step: 0.02, format: signed },
-  brightness: { label: 'Bright', min: 0.5, max: 1.6, step: 0.01, format: percent },
+  panX: { label: 'Horizontal', min: -1, max: 1, step: 0.02, format: signed },
+  panY: { label: 'Vertical', min: -1, max: 1, step: 0.02, format: signed },
+  brightness: { label: 'Brightness', min: 0.5, max: 1.6, step: 0.01, format: percent },
   contrast: { label: 'Contrast', min: 0.5, max: 2, step: 0.01, format: percent },
   saturation: { label: 'Colour', min: 0, max: 2, step: 0.01, format: percent },
   dotSize: { label: 'Dot size', min: 0.3, max: 1, step: 0.01, format: percent },
   minDot: { label: 'Scan safety', min: 0.15, max: 0.85, step: 0.01, format: percent },
-  spotWidth: { label: 'Width', min: 0.2, max: 1, step: 0.01, format: percent },
-  spotHeight: { label: 'Height', min: 0.2, max: 1, step: 0.01, format: percent },
-  spotDots: { label: 'Dots inside', min: 0.2, max: 1, step: 0.01, format: percent },
+  spotSize: { label: 'Spot size', min: 0.2, max: 1, step: 0.01, format: percent },
+  spotDots: { label: 'Spot dots', min: 0.2, max: 1, step: 0.01, format: percent },
   perforation: { label: 'Perforation', min: 5, max: 14, step: 1, format: (v) => String(v) },
 } as const satisfies Record<string, Range>
 
 export const TEXT_LIMITS = { caption: 28, price: 6 } as const
 
 export const RANDOM_CAPTIONS = [
-  'scan for a surprise',
-  'point camera here',
-  'worth the postage',
-  'handle with thumbs',
-  'press to play',
-  'exact change only',
-  'this way in',
+  'Scan to visit',
+  'Say hello',
+  'See the menu',
+  'Take a look',
+  'Find out more',
+  'Join us',
+  'Open me',
 ] as const
 
-export const RANDOM_PRICES = ['5c', '10c', '25c', '1.00', '$2', '£1', '€3'] as const
+export const RANDOM_PRICES = ['25¢', '50¢', '75¢', '$1', '$2', '£1', '€3'] as const

@@ -1,0 +1,65 @@
+.slider {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+  height: var(--row);
+}
+
+.slider label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.slider output {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.slider input {
+  --thumb: 16px;
+  /* The fill ends under the middle of the thumb, not at the raw percentage. */
+  --stop: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill));
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--ink) var(--stop), var(--line-strong) var(--stop))
+    center / 100% 3px no-repeat;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(22 25 29 / 0.28);
+  appearance: none;
+}
+
+.slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(22 25 29 / 0.28);
+}
+
+/* Compact: the label sits above the track so two sliders fit side by side. */
+@media (max-width: 1099px), (max-height: 599px) {
+  .slider {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 16px 28px;
+    gap: 0;
+    height: 44px;
+  }
+
+  .slider input {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+}

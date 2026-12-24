@@ -15,7 +15,7 @@ interface OutputState {
   setSheet: (patch: Partial<SheetSettings>) => void
 }
 
-/** What comes out of the machine. Kept apart from the artwork so undo never touches it. */
+/** How the artwork is exported. Kept apart from the artwork so undo never touches it. */
 export const useOutput = create<OutputState>()((set) => ({
   format: 'png',
   scale: '2',

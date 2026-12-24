@@ -11,173 +11,121 @@ function disc(p: Painter, x: number, y: number, radius: number, fill: string) {
   p.fill()
 }
 
-function blob(p: Painter, x: number, y: number, rx: number, ry: number, fill: string) {
-  p.fillStyle = fill
-  p.beginPath()
-  p.ellipse(x, y, rx, ry, 0, 0, FULL_TURN)
-  p.fill()
+type Stops = readonly (readonly [offset: number, color: string])[]
+
+function verticalFade(p: Painter, top: number, bottom: number, stops: Stops) {
+  const fade = p.createLinearGradient(0, top, 0, bottom)
+  for (const [offset, color] of stops) fade.addColorStop(offset, color)
+  return fade
 }
 
-/** A lava lamp in front of concentric arches. */
-function drawLava(p: Painter) {
-  p.fillStyle = '#ffd98a'
-  p.fillRect(0, 0, ART_SIZE, ART_SIZE)
-  const arches = ['#f7a23b', '#ef6a3a', '#d8395a', '#8d2f7f']
-  arches.forEach((color, i) => {
-    const radius = 250 - i * 38
-    p.fillStyle = color
-    p.beginPath()
-    p.arc(256, 262, radius, Math.PI, 0)
-    p.lineTo(256 + radius, ART_SIZE)
-    p.lineTo(256 - radius, ART_SIZE)
-    p.fill()
-  })
-
-  // Glass
+/** Fills everything below a smooth line through evenly spaced heights. */
+function hill(p: Painter, heights: readonly number[], fill: string | CanvasGradient) {
+  const step = ART_SIZE / (heights.length - 1)
   p.beginPath()
-  p.moveTo(216, 92)
-  p.lineTo(296, 92)
-  p.lineTo(346, 384)
-  p.lineTo(166, 384)
+  p.moveTo(0, heights[0])
+  for (let i = 1; i < heights.length; i++) {
+    const middle = (i - 0.5) * step
+    p.bezierCurveTo(middle, heights[i - 1], middle, heights[i], i * step, heights[i])
+  }
+  p.lineTo(ART_SIZE, ART_SIZE)
+  p.lineTo(0, ART_SIZE)
   p.closePath()
-  p.fillStyle = '#ffe9f2'
-  p.fill()
-  p.save()
-  p.clip()
-  const wax = '#ff4f7b'
-  blob(p, 256, 384, 100, 44, wax)
-  blob(p, 226, 306, 36, 44, wax)
-  blob(p, 288, 232, 32, 42, wax)
-  blob(p, 240, 172, 22, 28, wax)
-  disc(p, 272, 122, 13, wax)
-  p.fillStyle = '#ff4f7b'
-  p.fillRect(212, 320, 34, 60)
-  blob(p, 214, 294, 9, 16, '#ffc2d3')
-  blob(p, 278, 218, 8, 14, '#ffc2d3')
-  p.restore()
-
-  // Cap and base
-  p.fillStyle = '#2b2150'
-  p.beginPath()
-  p.moveTo(228, 44)
-  p.lineTo(284, 44)
-  p.lineTo(298, 94)
-  p.lineTo(214, 94)
-  p.fill()
-  p.beginPath()
-  p.moveTo(160, 382)
-  p.lineTo(352, 382)
-  p.lineTo(312, 436)
-  p.lineTo(350, 492)
-  p.lineTo(162, 492)
-  p.lineTo(200, 436)
+  p.fillStyle = fill
   p.fill()
 }
 
-/** A mirror ball throwing coloured rays. */
-function drawDisco(p: Painter) {
-  const rays = ['#0f7c86', '#f9d65c', '#e9556d', '#fbeed3']
-  const rayCount = 24
-  for (let i = 0; i < rayCount; i++) {
-    p.fillStyle = rays[i % rays.length]
-    p.beginPath()
-    p.moveTo(256, 256)
-    p.arc(256, 256, 380, (i / rayCount) * FULL_TURN, ((i + 1.02) / rayCount) * FULL_TURN)
-    p.fill()
-  }
-
-  p.fillStyle = '#26203f'
-  p.fillRect(250, 0, 12, 110)
-  const radius = 158
-  disc(p, 256, 262, radius + 8, '#26203f')
-  const bands = 11
-  const tiles = ['#eaf6ff', '#8fc7e8', '#5b86c9', '#c9e6f6', '#7a5cb0']
-  for (let band = 0; band < bands; band++) {
-    const from = -Math.PI / 2 + (band / bands) * Math.PI
-    const to = from + Math.PI / bands
-    const width = Math.cos((from + to) / 2) * radius
-    const y = 262 + Math.sin(from) * radius
-    const height = (Math.sin(to) - Math.sin(from)) * radius
-    const columns = 12
-    for (let column = 0; column < columns; column++) {
-      const left = -Math.cos((column / columns) * Math.PI) * width
-      const right = -Math.cos(((column + 1) / columns) * Math.PI) * width
-      p.fillStyle = tiles[(column * 2 + band * 3) % tiles.length]
-      p.fillRect(256 + left + 1.5, y + 1.5, Math.max(0, right - left - 3), Math.max(0, height - 3))
-    }
-  }
-  for (const [x, y, size] of [
-    [190, 188, 46],
-    [420, 96, 34],
-    [92, 408, 38],
-  ]) {
-    p.fillStyle = '#ffffff'
-    p.beginPath()
-    p.moveTo(x, y - size)
-    p.quadraticCurveTo(x, y, x + size, y)
-    p.quadraticCurveTo(x, y, x, y + size)
-    p.quadraticCurveTo(x, y, x - size, y)
-    p.quadraticCurveTo(x, y, x, y - size)
-    p.fill()
-  }
-}
-
-/** A ringed planet over a striped horizon. */
-function drawOrbit(p: Painter) {
-  p.fillStyle = '#1f3c88'
+/** Layered sand dunes under a low sun. */
+function drawDunes(p: Painter) {
+  p.fillStyle = verticalFade(p, 0, 330, [
+    [0, '#6fa3c7'],
+    [0.55, '#f3c9ae'],
+    [1, '#fbe3c4'],
+  ])
   p.fillRect(0, 0, ART_SIZE, ART_SIZE)
-  for (let i = 0; i < 46; i++) {
-    disc(p, (i * 197 + 31) % ART_SIZE, (i * 113 + 17) % 400, 2 + (i % 4) * 1.4, '#fff4d6')
-  }
-  const stripes = ['#f4c84a', '#ee8b3a', '#dc4b3e', '#a22a5a']
-  stripes.forEach((color, i) => {
-    p.fillStyle = color
-    p.beginPath()
-    p.arc(256, 860 + i * 34, 470, 0, FULL_TURN)
-    p.fill()
-  })
+  disc(p, 330, 176, 74, '#fff3d6')
+  disc(p, 330, 176, 58, '#f58a5b')
 
-  const ring = (start: number, end: number) => {
-    p.save()
-    p.translate(256, 214)
-    p.rotate(-0.32)
-    for (const [rx, ry, width, color] of [
-      [218, 54, 24, '#f7d9a0'],
-      [184, 42, 12, '#e98f6d'],
-    ] as const) {
-      p.strokeStyle = color
-      p.lineWidth = width
+  const layers = [
+    { heights: [262, 236, 280, 246, 270], from: '#e9a98f', to: '#d98c78' },
+    { heights: [330, 300, 268, 318, 292], from: '#d9785f', to: '#b9564f' },
+    { heights: [352, 392, 338, 352, 396], from: '#a8475a', to: '#7d3352' },
+    { heights: [452, 410, 436, 402, 428], from: '#553055', to: '#33234a' },
+  ]
+  for (const { heights, from, to } of layers) {
+    const fade = verticalFade(p, Math.min(...heights), Math.max(...heights) + 90, [
+      [0, from],
+      [1, to],
+    ])
+    hill(p, heights, fade)
+  }
+}
+
+/** One large flower with overlapping translucent petals. */
+function drawBloom(p: Painter) {
+  p.fillStyle = verticalFade(p, 0, ART_SIZE, [
+    [0, '#dfeee6'],
+    [1, '#a9d0c3'],
+  ])
+  p.fillRect(0, 0, ART_SIZE, ART_SIZE)
+
+  const petals = (count: number, length: number, width: number, turn: number, color: string) => {
+    for (let i = 0; i < count; i++) {
+      p.save()
+      p.translate(256, 256)
+      p.rotate(turn + (i / count) * FULL_TURN)
       p.beginPath()
-      p.ellipse(0, 0, rx, ry, 0, start, end)
-      p.stroke()
+      p.moveTo(0, 0)
+      p.bezierCurveTo(-width, -length * 0.45, -width * 0.7, -length, 0, -length)
+      p.bezierCurveTo(width * 0.7, -length, width, -length * 0.45, 0, 0)
+      p.fillStyle = color
+      p.fill()
+      p.restore()
     }
-    p.restore()
   }
-  ring(Math.PI, FULL_TURN)
-  disc(p, 256, 214, 128, '#5cc4b5')
-  p.save()
-  p.beginPath()
-  p.arc(256, 214, 128, 0, FULL_TURN)
-  p.clip()
-  p.translate(256, 214)
-  p.rotate(-0.32)
-  for (const [y, height, color] of [
-    [-104, 30, '#c9efdf'],
-    [-42, 22, '#2f9a93'],
-    [22, 34, '#c9efdf'],
-    [84, 24, '#2f9a93'],
-  ] as const) {
-    p.fillStyle = color
-    p.fillRect(-140, y, 280, height)
+  petals(8, 262, 104, 0.39, '#2f7f6f')
+  petals(8, 232, 112, 0, '#f29bab')
+  petals(8, 184, 88, 0.39, 'rgb(222 74 110 / 0.88)')
+  petals(8, 126, 62, 0, 'rgb(158 34 84 / 0.88)')
+  disc(p, 256, 256, 44, '#f7c95c')
+  for (let i = 0; i < 24; i++) {
+    const angle = i * 2.4
+    const radius = 6 + i * 1.35
+    disc(p, 256 + Math.cos(angle) * radius, 256 + Math.sin(angle) * radius, 3, '#b8702a')
   }
-  p.restore()
-  ring(0, Math.PI)
+}
+
+/** Overlapping waves beneath a pale moon. */
+function drawTide(p: Painter) {
+  p.fillStyle = verticalFade(p, 0, 300, [
+    [0, '#1d3b66'],
+    [1, '#7fb4c9'],
+  ])
+  p.fillRect(0, 0, ART_SIZE, ART_SIZE)
+  disc(p, 172, 146, 92, 'rgb(255 255 255 / 0.18)')
+  disc(p, 172, 146, 66, '#fbf3df')
+
+  const waves = [
+    { heights: [250, 216, 262, 226, 256, 222], color: '#bfe3e0' },
+    { heights: [286, 312, 268, 306, 272, 300], color: '#5fb6b8' },
+    { heights: [356, 322, 362, 326, 358, 330], color: '#2b8a9c' },
+    { heights: [392, 420, 382, 416, 380, 412], color: '#1f5f86' },
+    { heights: [462, 436, 468, 438, 466, 440], color: '#1b3a63' },
+  ]
+  for (const { heights, color } of waves) {
+    hill(
+      p,
+      heights.map((height) => height - 7),
+      '#f2fbf8',
+    )
+    hill(p, heights, color)
+  }
 }
 
 const PAINTERS: Record<SampleId, (p: Painter) => void> = {
-  lava: drawLava,
-  disco: drawDisco,
-  orbit: drawOrbit,
+  dunes: drawDunes,
+  bloom: drawBloom,
+  tide: drawTide,
 }
 
 const cache = new Map<SampleId, Surface>()

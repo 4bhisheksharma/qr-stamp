@@ -1,0 +1,39 @@
+.badge {
+  --signal: #8b939d;
+  position: relative;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 8px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(22 25 29 / 0.14);
+}
+
+.badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.badge strong {
+  font-weight: 600;
+}
+
+.badge[data-status='locked'] {
+  --signal: var(--good);
+}
+
+.badge[data-status='weak'] {
+  --signal: var(--warn);
+}
+
+.badge[data-status='lost'],
+.badge[data-status='too-long'] {
+  --signal: var(--bad);
+}

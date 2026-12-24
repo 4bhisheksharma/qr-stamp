@@ -1,0 +1,40 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--row);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: #8b939d;
+  transition: background-color 140ms;
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 140ms;
+}
+
+.toggle[aria-checked='true'] .track {
+  background: var(--ink);
+}
+
+.toggle[aria-checked='true'] .track::after {
+  translate: 14px 0;
+}

@@ -9,7 +9,7 @@ export function composeFixture(patch: Partial<Settings> & { art?: SampleId } = {
   const settings: Settings = { ...DEFAULT_SETTINGS, ...patch }
   const matrix = createQrMatrix(settings.text, settings.detail)
   if (!matrix) throw new Error('Fixture text does not fit in a QR code')
-  const art = prepareArt(getSampleArt(patch.art ?? 'lava'), settings)
+  const art = prepareArt(getSampleArt(patch.art ?? 'dunes'), settings)
   const { scene, moduleSize } = buildScene(
     matrix,
     sampleModules(art.luminance, ART_SIZE, matrix.size),

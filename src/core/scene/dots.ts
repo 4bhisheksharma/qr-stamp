@@ -3,7 +3,7 @@ import { clamp, smoothstep } from '../math'
 
 export type DotSettings = Pick<
   Settings,
-  'dotSize' | 'minDot' | 'spotlight' | 'spotWidth' | 'spotHeight' | 'spotDots'
+  'dotSize' | 'minDot' | 'spotlight' | 'spotSize' | 'spotDots'
 >
 
 /** How much a dot shrinks when the picture is already exactly the right brightness. */
@@ -24,10 +24,7 @@ export function dotScale({ dark, luminance, u, v }: DotContext, settings: DotSet
   let scale = settings.dotSize * (1 - MAX_BLEND * clamp(agreement, 0, 1))
 
   if (settings.spotlight) {
-    const distance = Math.hypot(
-      (u - 0.5) / (settings.spotWidth / 2),
-      (v - 0.5) / (settings.spotHeight / 2),
-    )
+    const distance = Math.hypot(u - 0.5, v - 0.5) / (settings.spotSize / 2)
     const inside = 1 - smoothstep(0.7, 1, distance)
     scale *= 1 - (1 - settings.spotDots) * inside
   }

@@ -1,25 +1,41 @@
 :root {
-  --wall: #371a33;
-  --wall-ring: #4a2544;
-  --wall-dot: #5d3055;
+  --ink: #16191d;
+  --muted: #59616b;
+  --surface: #ffffff;
+  --field: #f0f2f4;
+  --line: #e4e7ea;
+  --line-strong: #cdd2d8;
 
-  --enamel: #b4cf9f;
-  --enamel-light: #d3e5c3;
-  --enamel-dark: #92b07d;
-  --enamel-deep: #4f6b40;
+  --good: #1a7a48;
+  --warn: #a15c00;
+  --bad: #b3261e;
+  --focus: #2f62ff;
 
-  --tomato: #cf3426;
-  --tomato-dark: #972016;
-  --teal: #276675;
-  --bulb: #fff0c2;
-  --bulb-off: #e9a23c;
+  --radius: 8px;
+  --font: 'Instrument Sans', system-ui, sans-serif;
 
-  --soot: #211a20;
-  --tube: #0b1812;
-  --phosphor: #8dffb2;
-  --focus: #1d3fd1;
+  /* Heights that shrink on short windows so the editor always fits on one screen. */
+  --control: 36px;
+  --row: 30px;
+  --tile: 56px;
+  --gap: 12px;
+  --pad: 18px;
+}
 
-  --font-sign: 'Chango', sans-serif;
-  --font-body: 'B612 Mono', ui-monospace, monospace;
-  --font-readout: 'VT323', ui-monospace, monospace;
+@media (max-height: 720px) {
+  :root {
+    --control: 32px;
+    --row: 26px;
+    --tile: 48px;
+    --gap: 9px;
+    --pad: 13px;
+  }
+}
+
+/* Fingers need more room than a mouse. */
+@media (pointer: coarse) {
+  :root {
+    --control: 40px;
+    --row: 36px;
+  }
 }
