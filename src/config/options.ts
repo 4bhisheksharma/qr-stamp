@@ -51,8 +51,7 @@ export const PAPERS = [
 export const FORMATS = [
   { value: 'png', label: 'PNG' },
   { value: 'svg', label: 'SVG' },
-  { value: 'copy', label: 'Copy' },
-  { value: 'sheet', label: 'Print' },
+  { value: 'sheet', label: 'Sheet' },
 ] as const satisfies readonly Option<string>[]
 
 export const SCALES = [
@@ -110,13 +109,14 @@ export const RANGES = {
 export const TEXT_LIMITS = { caption: 28, price: 6 } as const
 
 export const RANDOM_CAPTIONS = [
-  'Scan to visit',
-  'Say hello',
-  'See the menu',
-  'Take a look',
-  'Find out more',
-  'Join us',
-  'Open me',
+  'Dare you to scan',
+  'Plot twist inside',
+  'Not your average square',
+  'Curiosity looks good on you',
+  'Secrets between the dots',
+  'Your camera will thank you',
+  'Go on, make my day',
+  'Small square, big energy',
 ] as const
 
 export const RANDOM_PRICES = ['25¢', '50¢', '75¢', '$1', '$2', '£1', '€3'] as const

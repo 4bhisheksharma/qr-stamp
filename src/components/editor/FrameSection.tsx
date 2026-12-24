@@ -6,7 +6,7 @@ import { Swatches } from '../ui/Swatches'
 import { TextField } from '../ui/TextField'
 import styles from './FrameSection.module.css'
 import { Section } from './Section'
-import type { SectionId } from './sections'
+import type { SectionId } from '../../config/sections'
 
 export function FrameSection({ active }: { active: SectionId }) {
   const frame = useSetting('frame')

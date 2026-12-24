@@ -2,15 +2,17 @@ import type { ButtonHTMLAttributes } from 'react'
 import styles from './Button.module.css'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'quiet'
+  variant?: 'primary' | 'secondary'
+  size?: 'regular' | 'small'
 }
 
-export function Button({ variant = 'secondary', className = '', ...props }: ButtonProps) {
-  return (
-    <button
-      type="button"
-      {...props}
-      className={`${styles.button} ${styles[variant]} ${className}`}
-    />
-  )
+/** A mechanical push key that travels down when pressed. */
+export function Button({
+  variant = 'secondary',
+  size = 'regular',
+  className = '',
+  ...props
+}: ButtonProps) {
+  const classes = [styles.button, styles[variant], styles[size], className]
+  return <button type="button" {...props} className={classes.filter(Boolean).join(' ')} />
 }

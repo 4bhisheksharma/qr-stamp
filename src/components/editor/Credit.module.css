@@ -1,0 +1,30 @@
+.credit {
+  padding: 5px 16px max(5px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.credit a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+.credit a:hover {
+  color: var(--tomato);
+}
+
+/* A phone on its side has no height to spare, but its header has room. */
+@media (max-height: 599px) and (min-width: 640px) {
+  .credit {
+    position: absolute;
+    top: 0;
+    left: 150px;
+    padding: 0;
+    border: 0;
+    line-height: 49px;
+  }
+}

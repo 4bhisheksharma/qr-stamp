@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { SECTIONS, sectionInfo } from '../config/sections'
 import { DEFAULT_SETTINGS } from '../config/settings'
 import { createSurface } from '../core/canvas'
 import { createHistory } from './history'
@@ -46,6 +47,21 @@ describe('studio history', () => {
 })
 
 describe('studio actions', () => {
+  it('resets one section without touching the others, as a single undo step', () => {
+    studio().change({ shape: 'spark', dotSize: 0.5, paper: '#fff3cf' })
+    studio().resetSettings(sectionInfo('dots').settings)
+    expect(settings()).toEqual({ ...DEFAULT_SETTINGS, paper: '#fff3cf' })
+    studio().undo()
+    expect(settings().shape).toBe('spark')
+  })
+
+  it('has a reset for every setting a person can change', () => {
+    const covered = SECTIONS.flatMap((section) => section.settings as readonly string[])
+    // The upload index only records which picture is loaded.
+    const expected = Object.keys(DEFAULT_SETTINGS).filter((key) => key !== 'uploadIndex')
+    expect(covered.toSorted()).toEqual(expected.toSorted())
+  })
+
   it('changes the whole look but keeps the link when randomising', () => {
     studio().change({ text: 'keep me' })
     const before = settings()

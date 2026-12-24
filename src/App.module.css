@@ -1,7 +1,7 @@
 /* The editor fills the window exactly. The page itself never scrolls. */
 .app {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100dvh;
   overflow: hidden;
 }
@@ -12,7 +12,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   grid-template-areas:
     'left stage right'
-    'left export right';
+    'left print right';
   min-height: 0;
 }
 
@@ -40,8 +40,8 @@
   min-height: 0;
 }
 
-.export {
-  grid-area: export;
+.print {
+  grid-area: print;
 }
 
 .tabs {
@@ -49,7 +49,7 @@
 }
 
 /* Compact: one group of settings at a time, chosen by tab. */
-@media (max-width: 1099px), (max-height: 599px) {
+@media (max-width: 1199px), (max-height: 599px) {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto auto;
@@ -64,7 +64,7 @@
   /* The groups inside place themselves in the panel area. */
   .left,
   .right,
-  .export {
+  .print {
     display: contents;
   }
 }

@@ -6,7 +6,7 @@ import { Slider } from '../ui/Slider'
 import { Swatches } from '../ui/Swatches'
 import { Toggle } from '../ui/Toggle'
 import { Section } from './Section'
-import type { SectionId } from './sections'
+import type { SectionId } from '../../config/sections'
 
 const SHAPE_PATHS: Record<DotShape, string> = {
   circle: 'M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14Z',

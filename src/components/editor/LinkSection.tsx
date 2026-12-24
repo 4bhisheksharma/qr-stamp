@@ -3,7 +3,7 @@ import { useSetting, useStudio } from '../../store/studio'
 import { Segmented } from '../ui/Segmented'
 import { TextField } from '../ui/TextField'
 import { Section } from './Section'
-import type { SectionId } from './sections'
+import type { SectionId } from '../../config/sections'
 
 export function LinkSection({ active, tooLong }: { active: SectionId; tooLong: boolean }) {
   const detail = useSetting('detail')

@@ -1,5 +1,6 @@
+import { ResetButton } from './ResetButton'
 import styles from './SectionTabs.module.css'
-import { SECTIONS, type SectionId } from './sections'
+import { SECTIONS, type SectionId } from '../../config/sections'
 
 interface SectionTabsProps {
   active: SectionId
@@ -20,6 +21,9 @@ export function SectionTabs({ active, onSelect }: SectionTabsProps) {
           {label}
         </button>
       ))}
+      <span className={styles.reset}>
+        <ResetButton section={active} iconOnly />
+      </span>
     </nav>
   )
 }

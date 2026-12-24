@@ -8,19 +8,29 @@ export interface ScanImage {
   pixels: Uint8ClampedArray<ArrayBuffer>
 }
 
+/**
+ * One way of looking at the artwork, as a few nearly identical frames. A phone sees many frames
+ * as the hand moves, so a view counts as readable when any of its frames is. With only one frame,
+ * good artwork can fail purely because of how its dots happen to line up with the pixels.
+ */
+export type ScanView = ScanImage[]
+
 const SHARP_PIXELS_PER_MODULE = 8
-const SMALL_PIXELS_PER_MODULE = 3.5
-/** Shrinking to this and enlarging again loses about as much detail as a slightly soft camera. */
-const SOFT_PIXELS_PER_MODULE = 2.5
+const SMALL_PIXELS_PER_MODULE = [3.5, 3.7]
+/** Shrinking to these and enlarging again loses about as much detail as a slightly soft camera. */
+const SOFT_PIXELS_PER_MODULE = [2.5, 2.4, 2.65]
 
 /** Three views of the artwork, from easy to hard: up close, far away, and out of focus. */
-export function createScanVariants(scene: Scene, art: Surface, moduleSize: number): ScanImage[] {
+export function createScanViews(scene: Scene, art: Surface, moduleSize: number): ScanView[] {
   const sharpScale = SHARP_PIXELS_PER_MODULE / moduleSize
   const sharp = renderToCanvas(scene, art, { scale: sharpScale, backdrop: '#ffffff' })
-  const small = resize(sharp, SMALL_PIXELS_PER_MODULE / SHARP_PIXELS_PER_MODULE)
-  const reduced = resize(sharp, SOFT_PIXELS_PER_MODULE / SHARP_PIXELS_PER_MODULE)
-  const soft = resize(reduced, 2)
-  return [sharp, small, soft].map(readPixels)
+  const shrink = (pixelsPerModule: number) =>
+    resize(sharp, pixelsPerModule / SHARP_PIXELS_PER_MODULE)
+  return [
+    [readPixels(sharp)],
+    SMALL_PIXELS_PER_MODULE.map((size) => readPixels(shrink(size))),
+    SOFT_PIXELS_PER_MODULE.map((size) => readPixels(resize(shrink(size), 2))),
+  ]
 }
 
 function resize(source: Surface, factor: number): Surface {

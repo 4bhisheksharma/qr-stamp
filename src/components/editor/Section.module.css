@@ -10,13 +10,19 @@
 }
 
 .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading h2 {
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 /* Keep in step with the compact layout in App.module.css. */
-@media (max-width: 1099px), (max-height: 599px) {
+@media (max-width: 1199px), (max-height: 599px) {
   /* Every group shares one spot, sized for the tallest, so the preview never changes size. */
   .section {
     grid-area: panel;
@@ -33,7 +39,7 @@
     visibility: hidden;
   }
 
-  /* The tab already names the section. */
+  /* The tabs name the section and carry its reset button. */
   .heading {
     display: none;
   }

@@ -11,31 +11,40 @@
   --bad: #b3261e;
   --focus: #2f62ff;
 
+  /* Mechanical keys, print slot and lever */
+  --soot: #211a20;
+  --key: linear-gradient(#fbfcfa, #d9ddd7);
+  --key-edge: #8b918a;
+  --key-pressed: linear-gradient(#d9ddd6, #e9ece7);
+  --tomato: #cf3426;
+  --chrome: linear-gradient(100deg, #fafbf9, #a7ada6 45%, #e6e9e4 60%, #8b918a);
+
   --radius: 8px;
   --font: 'Instrument Sans', system-ui, sans-serif;
 
   /* Heights that shrink on short windows so the editor always fits on one screen. */
-  --control: 36px;
+  --control: 42px;
   --row: 30px;
   --tile: 56px;
   --gap: 12px;
   --pad: 18px;
+  --print: 166px;
 }
 
 @media (max-height: 720px) {
   :root {
-    --control: 32px;
+    --control: 36px;
     --row: 26px;
     --tile: 48px;
     --gap: 9px;
-    --pad: 13px;
+    --pad: 11px;
+    --print: 132px;
   }
 }
 
 /* Fingers need more room than a mouse. */
 @media (pointer: coarse) {
   :root {
-    --control: 40px;
-    --row: 36px;
+    --control: 42px;
   }
 }

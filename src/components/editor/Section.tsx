@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
+import { sectionInfo, type SectionId } from '../../config/sections'
+import { ResetButton } from './ResetButton'
 import styles from './Section.module.css'
-import { SECTIONS, type SectionId } from './sections'
 
 interface SectionProps {
   id: SectionId
@@ -9,10 +10,13 @@ interface SectionProps {
 }
 
 export function Section({ id, active, children }: SectionProps) {
-  const label = SECTIONS.find((section) => section.id === id)?.label
+  const { label } = sectionInfo(id)
   return (
     <section id={id} className={styles.section} data-active={id === active} aria-label={label}>
-      <h2 className={styles.heading}>{label}</h2>
+      <div className={styles.heading}>
+        <h2>{label}</h2>
+        <ResetButton section={id} />
+      </div>
       {children}
     </section>
   )

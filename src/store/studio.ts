@@ -17,6 +17,8 @@ interface StudioState {
   redo: () => void
   randomize: () => void
   startOver: () => void
+  /** Puts one group of settings back to its defaults. */
+  resetSettings: (keys: readonly (keyof Settings)[]) => void
   addUpload: (picture: Surface) => void
 }
 
@@ -45,6 +47,8 @@ export const useStudio = create<StudioState>()((set) => {
     redo: () => edit(redo),
     randomize: () => apply((settings) => randomizeLook(settings)),
     startOver: () => apply(({ text, uploadIndex }) => ({ ...DEFAULT_SETTINGS, text, uploadIndex })),
+    resetSettings: (keys) =>
+      apply(() => Object.fromEntries(keys.map((key) => [key, DEFAULT_SETTINGS[key]]))),
     addUpload: (picture) =>
       set((state) => {
         const uploads = [...state.uploads, picture]

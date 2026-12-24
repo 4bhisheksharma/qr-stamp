@@ -1,3 +1,4 @@
+import { AUTHOR } from './brand'
 import type {
   DETAILS,
   FORMATS,
@@ -55,7 +56,7 @@ export interface SheetSettings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  text: 'https://example.com',
+  text: AUTHOR.url,
   detail: 'standard',
   art: 'dunes',
   uploadIndex: -1,
@@ -74,7 +75,7 @@ export const DEFAULT_SETTINGS: Settings = {
   spotDots: 0.7,
   frame: 'stamp',
   paper: '#ffffff',
-  caption: 'Scan to visit',
+  caption: 'Dare you to scan',
   price: '25¢',
   perforation: 9,
 }

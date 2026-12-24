@@ -1,0 +1,107 @@
+.bay {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 400px) auto;
+  grid-template-rows: var(--print);
+  justify-content: center;
+  gap: 18px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.keys {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+
+.chute {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.slot {
+  position: relative;
+  z-index: 1;
+  height: 20px;
+  border-radius: 7px;
+  background:
+    linear-gradient(#000, #000) 50% 50% / calc(100% - 28px) 6px no-repeat,
+    linear-gradient(#fafbf9, #a7ada6 55%, #cfd4cd);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
+}
+
+.tray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 0;
+  margin: -9px 13px 0;
+  padding: 15px 10px 8px;
+  overflow: hidden;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(#0d090c, #3a3038);
+  box-shadow: inset 0 0 12px #000;
+}
+
+.paper {
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.6));
+  /* Stepped, so the paper feeds out line by line in time with the sound. */
+  animation: feed var(--feed-time) var(--feed-steps) both;
+}
+
+@keyframes feed {
+  from {
+    translate: 0 -115%;
+  }
+}
+
+.message {
+  color: #d3cad0;
+}
+
+.collect {
+  display: grid;
+  gap: 8px;
+}
+
+/* Keep in step with the compact layout in App.module.css. */
+@media (max-width: 1199px), (max-height: 599px) {
+  .bay {
+    grid-area: panel;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 12px;
+    border-top: 0;
+  }
+
+  .bay[data-active='false'] {
+    visibility: hidden;
+  }
+
+  .keys {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The keys explain themselves, and each group is still named for screen readers. */
+  .keys legend {
+    display: none;
+  }
+
+  .chute {
+    min-height: 136px;
+  }
+}
+
+@media (max-height: 599px) and (min-width: 640px) {
+  .bay {
+    padding-block: 6px;
+  }
+}

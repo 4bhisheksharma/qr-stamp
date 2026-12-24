@@ -1,9 +1,9 @@
 import { countReadable } from './decode'
-import type { ScanImage } from './variants'
+import type { ScanView } from './variants'
 
 export interface ScanRequest {
   id: number
-  images: ScanImage[]
+  views: ScanView[]
   expected: string
 }
 
@@ -16,8 +16,8 @@ export interface ScanResponse {
 self.onmessage = ({ data }: MessageEvent<ScanRequest>) => {
   const response: ScanResponse = {
     id: data.id,
-    readable: countReadable(data.images, data.expected),
-    total: data.images.length,
+    readable: countReadable(data.views, data.expected),
+    total: data.views.length,
   }
   self.postMessage(response)
 }

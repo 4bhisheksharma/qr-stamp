@@ -1,5 +1,5 @@
 import type { ScanRequest, ScanResponse } from './scan.worker'
-import type { ScanImage } from './variants'
+import type { ScanView } from './variants'
 
 export type ScanScore = Pick<ScanResponse, 'readable' | 'total'>
 
@@ -11,11 +11,11 @@ export function createScanClient(onResult: (score: ScanScore) => void) {
     if (data.id === latest) onResult(data)
   }
   return {
-    check(images: ScanImage[], expected: string) {
-      const request: ScanRequest = { id: ++latest, images, expected }
+    check(views: ScanView[], expected: string) {
+      const request: ScanRequest = { id: ++latest, views, expected }
       worker.postMessage(
         request,
-        images.map((image) => image.pixels.buffer),
+        views.flat().map((frame) => frame.pixels.buffer),
       )
     },
     cancel: () => void latest++,

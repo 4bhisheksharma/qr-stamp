@@ -13,7 +13,7 @@ interface SegmentedProps<T extends string> {
   renderOption?: (value: T) => ReactNode
 }
 
-/** A compact row of choices where exactly one is active. */
+/** Mechanical keys that latch down one at a time, like a cassette deck. */
 export function Segmented<T extends string>({
   label,
   options,
@@ -25,8 +25,8 @@ export function Segmented<T extends string>({
 }: SegmentedProps<T>) {
   const name = useId()
   return (
-    <fieldset className="plain-fieldset" disabled={disabled}>
-      <legend className={showLabel ? 'field-label' : 'visually-hidden'}>{label}</legend>
+    <fieldset className="plain-fieldset" aria-label={label} disabled={disabled}>
+      {showLabel && <legend className="field-label">{label}</legend>}
       <div className={styles.track}>
         {options.map((option) => (
           <label key={option.value} className={styles.option} title={option.label}>

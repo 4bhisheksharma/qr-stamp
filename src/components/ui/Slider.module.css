@@ -51,7 +51,7 @@
 }
 
 /* Compact: the label sits above the track so two sliders fit side by side. */
-@media (max-width: 1099px), (max-height: 599px) {
+@media (max-width: 1199px), (max-height: 599px) {
   .slider {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: 16px 28px;

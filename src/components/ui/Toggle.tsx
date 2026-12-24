@@ -6,6 +6,7 @@ interface ToggleProps {
   onChange: (on: boolean) => void
 }
 
+/** An illuminated rocker switch. */
 export function Toggle({ label, on, onChange }: ToggleProps) {
   return (
     <button
@@ -16,7 +17,10 @@ export function Toggle({ label, on, onChange }: ToggleProps) {
       onClick={() => onChange(!on)}
     >
       {label}
-      <span className={styles.track} aria-hidden="true" />
+      <span className={styles.rocker} aria-hidden="true">
+        <span>I</span>
+        <span>O</span>
+      </span>
     </button>
   )
 }

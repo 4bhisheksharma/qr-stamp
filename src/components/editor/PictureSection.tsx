@@ -8,7 +8,7 @@ import { PictureTile, UploadTile } from '../ui/PictureTile'
 import { Slider } from '../ui/Slider'
 import styles from './PictureSection.module.css'
 import { Section } from './Section'
-import type { SectionId } from './sections'
+import type { SectionId } from '../../config/sections'
 
 const SLIDERS: NumericKey[] = ['zoom', 'panX', 'panY', 'brightness', 'contrast', 'saturation']
 
@@ -23,10 +23,7 @@ export function PictureSection({ active }: { active: SectionId }) {
   return (
     <Section id="picture" active={active}>
       <div className={styles.tiles} role="radiogroup" aria-label="Picture">
-        <UploadTile
-          label={upload ? 'Replace' : 'Upload'}
-          onClick={() => filePicker.current?.click()}
-        />
+        <UploadTile label={upload ? 'New' : 'Upload'} onClick={() => filePicker.current?.click()} />
         {upload && (
           <PictureTile
             name={name}

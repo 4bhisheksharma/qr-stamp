@@ -17,14 +17,10 @@ function toBlob(surface: Surface): Promise<Blob> {
   )
 }
 
-/**
- * Copies the artwork as a picture. The clipboard is handed a promise because Safari only
- * allows writing while the click is still being handled.
- */
-export async function copyPng(artwork: Artwork, scale: number): Promise<void> {
+export async function copyPicture(png: Blob): Promise<void> {
   try {
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': createPng(artwork, scale) })])
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
   } catch {
-    throw new Error('This browser blocked copying. Choose PNG instead.')
+    throw new Error('This browser blocked copying. Download it instead.')
   }
 }

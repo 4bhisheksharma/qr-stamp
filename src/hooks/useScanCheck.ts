@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Artwork } from '../core/export/artwork'
 import { createScanClient, type ScanClient, type ScanScore } from '../core/scan/client'
-import { createScanVariants } from '../core/scan/variants'
+import { createScanViews } from '../core/scan/variants'
 import type { ArtworkResult } from './useArtwork'
 
 export type ScanStatus = 'checking' | 'locked' | 'weak' | 'lost' | 'empty' | 'too-long'
@@ -28,8 +28,8 @@ export function useScanCheck(result: ArtworkResult): ScanStatus {
     const { artwork, text } = result
     const timer = setTimeout(() => {
       pending.current = artwork
-      const images = createScanVariants(artwork.scene, artwork.art, artwork.moduleSize)
-      client.current?.check(images, text)
+      const views = createScanViews(artwork.scene, artwork.art, artwork.moduleSize)
+      client.current?.check(views, text)
     }, SETTLE_MS)
     return () => clearTimeout(timer)
   }, [result])

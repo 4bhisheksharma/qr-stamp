@@ -1,48 +1,68 @@
 .button {
+  --travel: 3px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: var(--control);
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
+  /* The coloured edge sits below the key, so it is taken out of the height. */
+  height: calc(var(--control) - var(--travel));
+  margin-bottom: var(--travel);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
   font: inherit;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 120ms,
-    border-color 120ms;
+    translate 70ms,
+    box-shadow 70ms;
 }
 
-.primary {
-  background: var(--ink);
-  color: #fff;
-}
-
-.primary:hover:not(:disabled) {
-  background: #363c44;
+.small {
+  --travel: 2px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: 0.75rem;
 }
 
 .secondary {
-  border-color: var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--key);
+  color: var(--soot);
+  box-shadow:
+    0 var(--travel) 0 var(--key-edge),
+    0 0 0 1px rgb(33 26 32 / 0.16),
+    0 calc(var(--travel) + 2px) 4px rgb(0 0 0 / 0.2),
+    inset 0 1px 0 #fff;
 }
 
-.quiet {
-  padding: 0 9px;
-  background: none;
-  color: var(--ink);
+.primary {
+  background: linear-gradient(#dd4b3a, #c43022);
+  color: #fff;
+  box-shadow:
+    0 var(--travel) 0 #7d1a10,
+    0 calc(var(--travel) + 2px) 4px rgb(0 0 0 / 0.25),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
-.secondary:hover:not(:disabled),
-.quiet:hover:not(:disabled) {
-  background: var(--field);
+.button:hover:not(:disabled) {
+  filter: brightness(1.04);
 }
 
-.button:disabled {
-  opacity: 0.38;
+.button:active:not(:disabled) {
+  translate: 0 calc(var(--travel) - 1px);
+  box-shadow:
+    0 1px 0 rgb(33 26 32 / 0.6),
+    0 0 0 1px rgb(33 26 32 / 0.16);
+}
+
+.secondary:disabled {
+  color: #8d938c;
+  cursor: not-allowed;
+}
+
+.primary:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }

@@ -1,29 +1,36 @@
 import { BRAND } from '../../config/brand'
+import { useOutput } from '../../store/output'
 import { useStudio } from '../../store/studio'
 import { Button } from '../ui/Button'
-import { RedoIcon, ResetIcon, ShuffleIcon, UndoIcon } from '../ui/icons'
+import { RedoIcon, ResetIcon, ShuffleIcon, SoundOffIcon, SoundOnIcon, UndoIcon } from '../ui/icons'
 import styles from './Header.module.css'
 
 export function Header() {
   const canUndo = useStudio((state) => state.history.past.length > 0)
   const canRedo = useStudio((state) => state.history.future.length > 0)
   const { undo, redo, randomize, startOver } = useStudio.getState()
+  const { sound, toggleSound } = useOutput()
+  const soundLabel = sound ? 'Turn printer sound off' : 'Turn printer sound on'
   return (
     <header className={styles.header}>
       <img src="/favicon.svg" alt="" width="26" height="26" />
       <h1 className={styles.name}>{BRAND.name}</h1>
-      <Button variant="quiet" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo">
+      <Button onClick={toggleSound} aria-label={soundLabel} title={soundLabel}>
+        {sound ? <SoundOnIcon /> : <SoundOffIcon />}
+      </Button>
+      <Button onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo">
         <UndoIcon />
       </Button>
-      <Button variant="quiet" onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo">
+      <Button onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo">
         <RedoIcon />
       </Button>
-      <Button variant="quiet" onClick={startOver} aria-label="Start over" title="Start over">
+      <Button onClick={startOver} aria-label="Reset all" title="Reset all, but keep the link">
         <ResetIcon />
+        <span className={styles.text}>Reset all</span>
       </Button>
-      <Button onClick={randomize}>
+      <Button variant="primary" onClick={randomize} aria-label="Shuffle" title="Shuffle the look">
         <ShuffleIcon />
-        Shuffle
+        <span className={styles.text}>Shuffle</span>
       </Button>
     </header>
   )

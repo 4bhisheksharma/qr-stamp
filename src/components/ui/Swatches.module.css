@@ -31,7 +31,7 @@
 }
 
 /* Compact: the colours speak for themselves, and the group is still named for screen readers. */
-@media (max-width: 1099px), (max-height: 599px) {
+@media (max-width: 1199px), (max-height: 599px) {
   .label {
     display: none;
   }

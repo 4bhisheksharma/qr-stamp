@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { DETAILS, FRAMES, INKS, PAPERS, SAMPLES, SHAPES } from '../../config/options'
 import { composeFixture } from '../../test/fixtures'
 import { countReadable } from './decode'
-import { createScanVariants } from './variants'
+import { createScanViews } from './variants'
 
 function readable(patch: Parameters<typeof composeFixture>[0]) {
   const { scene, art, moduleSize, settings } = composeFixture(patch)
-  return countReadable(createScanVariants(scene, art.surface, moduleSize), settings.text)
+  return countReadable(createScanViews(scene, art.surface, moduleSize), settings.text)
 }
 
 const looks = SHAPES.flatMap((shape) =>
@@ -26,6 +26,13 @@ describe('default artwork decodes back to its text', () => {
   )
 
   it.each(DETAILS)('$label detail', ({ value }) => expect(readable({ detail: value })).toBe(3))
+
+  it('still flags dots that are too small to read', () => {
+    for (const { value: art } of SAMPLES) {
+      const tiny = { art, dotSize: 0.3, minDot: 0.15, spotDots: 0.2 }
+      expect(readable(tiny)).toBeLessThan(3)
+    }
+  })
 
   it('handles text beyond plain ASCII', () => {
     expect(readable({ text: 'नमस्ते · café · 🚀' })).toBe(3)
