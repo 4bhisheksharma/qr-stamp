@@ -46,16 +46,12 @@ export function DotsSection({ active }: { active: SectionId }) {
       <div className="setting-list">
         <Slider setting="dotSize" />
         <Slider setting="minDot" />
-        <Toggle
-          label="Spotlight the centre"
-          on={spotlight}
-          onChange={(on) => change({ spotlight: on })}
-        />
+        <Toggle label="Spotlight" on={spotlight} onChange={(on) => change({ spotlight: on })} />
         {spotlight && (
-          <>
+          <div className="setting-list reveal">
             <Slider setting="spotSize" />
             <Slider setting="spotDots" />
-          </>
+          </div>
         )}
       </div>
     </Section>

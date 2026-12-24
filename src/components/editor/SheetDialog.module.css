@@ -8,14 +8,24 @@
   box-shadow: 0 24px 64px rgb(22 25 29 / 0.3);
 }
 
+.dialog[open] {
+  animation: open 200ms ease-out;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
 .dialog::backdrop {
   background: rgb(22 25 29 / 0.45);
 }
 
 .title {
   margin-bottom: 16px;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font: 400 1.25rem/1.2 var(--font-sign);
 }
 
 .body {

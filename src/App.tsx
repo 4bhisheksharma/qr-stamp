@@ -14,6 +14,7 @@ import { SheetDialog } from './components/editor/SheetDialog'
 import { Stage } from './components/editor/Stage'
 import { sheetJob } from './core/export/printJob'
 import { useArtwork } from './hooks/useArtwork'
+import { useControlSounds } from './hooks/useControlSounds'
 import { useImageDrop } from './hooks/useImageDrop'
 import { usePrinter } from './hooks/usePrinter'
 import { useScanCheck } from './hooks/useScanCheck'
@@ -32,6 +33,7 @@ export function App() {
   const sheet = useOutput((state) => state.sheet)
   const caption = useSetting('caption')
   useShortcuts()
+  useControlSounds()
 
   const artwork = result.state === 'ready' ? result.artwork : null
   return (

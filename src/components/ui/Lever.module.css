@@ -38,10 +38,13 @@
   border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #ffc9bf 0 7%, #f0604d 22%, #cf3122 60%, #831a10);
   box-shadow: 0 5px 7px rgb(0 0 0 / 0.45);
+  transition: transform 200ms var(--spring);
 }
 
-.lever:hover:not(:disabled) .ball {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .lever:hover:not(:disabled) .ball {
+    transform: translateY(4px);
+  }
 }
 
 .lever[data-pulled='true'] .ball {

@@ -1,8 +1,8 @@
 .slider {
   display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) 40px;
+  grid-template-columns: 88px minmax(0, 1fr) 42px;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: var(--row);
 }
 
@@ -11,50 +11,82 @@
   white-space: nowrap;
 }
 
+/* A small lit display */
 .slider output {
-  font-variant-numeric: tabular-nums;
-  text-align: right;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--tube);
+  color: var(--phosphor);
+  font: 1.0625rem/1.1 var(--font-readout);
+  text-align: center;
+  box-shadow: inset 0 1px 2px #000;
 }
 
+/* A mixing-desk fader: a slot with scale marks and a ribbed cap */
 .slider input {
-  --thumb: 16px;
-  /* The fill ends under the middle of the thumb, not at the raw percentage. */
-  --stop: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill));
+  --cap: 13px;
+  /* The lit part ends under the middle of the cap, not at the raw percentage. */
+  --stop: calc(var(--cap) / 2 + (100% - var(--cap)) * var(--fill));
   width: 100%;
   height: 100%;
   margin: 0;
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--ink) var(--stop), var(--line-strong) var(--stop))
-    center / 100% 3px no-repeat;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, var(--tomato) var(--stop), transparent var(--stop)) center / 100% 2px
+      no-repeat,
+    linear-gradient(var(--soot), var(--soot)) center / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #a5aba4 0 1px, transparent 1px 10%) 6px center /
+      calc(100% - 12px) 16px no-repeat;
   appearance: none;
-  cursor: pointer;
+  cursor: grab;
+}
+
+.slider input:active {
+  cursor: grabbing;
 }
 
 .slider input::-webkit-slider-thumb {
-  width: var(--thumb);
-  height: var(--thumb);
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 4px rgb(22 25 29 / 0.28);
+  width: var(--cap);
+  height: 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--fader);
+  box-shadow: var(--fader-shadow);
   appearance: none;
+  transition: scale 120ms ease-out;
 }
 
 .slider input::-moz-range-thumb {
-  box-sizing: border-box;
-  width: var(--thumb);
-  height: var(--thumb);
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 4px rgb(22 25 29 / 0.28);
+  width: var(--cap);
+  height: 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--fader);
+  box-shadow: var(--fader-shadow);
+  transition: scale 120ms ease-out;
+}
+
+.slider input:hover::-webkit-slider-thumb {
+  scale: 1.08;
+}
+
+.slider input:hover::-moz-range-thumb {
+  scale: 1.08;
+}
+
+.slider input:active::-webkit-slider-thumb {
+  scale: 1.16;
+}
+
+.slider input:active::-moz-range-thumb {
+  scale: 1.16;
 }
 
 /* Compact: the label sits above the track so two sliders fit side by side. */
 @media (max-width: 1199px), (max-height: 599px) {
   .slider {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 16px 28px;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    grid-template-rows: 18px 26px;
     gap: 0;
     height: 44px;
   }

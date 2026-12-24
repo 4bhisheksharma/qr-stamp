@@ -19,6 +19,10 @@
     box-shadow 70ms;
 }
 
+.button svg {
+  transition: transform 260ms var(--spring);
+}
+
 .small {
   --travel: 2px;
   height: 24px;
@@ -65,4 +69,31 @@
 .primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .button[data-motion='back']:hover:not(:disabled) svg {
+    transform: translateX(-2px) rotate(-12deg);
+  }
+
+  .button[data-motion='forward']:hover:not(:disabled) svg {
+    transform: translateX(2px) rotate(12deg);
+  }
+
+  .button[data-motion='spin']:hover:not(:disabled) svg {
+    transform: rotate(-90deg);
+  }
+
+  .button[data-motion='shake']:hover:not(:disabled) svg {
+    animation: shake 320ms ease-in-out;
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-2px) rotate(-8deg);
+  }
+  75% {
+    transform: translateX(2px) rotate(8deg);
+  }
 }

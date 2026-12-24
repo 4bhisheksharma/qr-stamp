@@ -1,7 +1,7 @@
 /** Fonts printed on the artwork itself, as opposed to the editor around it. */
 export const PRINT_FONTS = {
-  price: { family: 'Bodoni Moda', weight: 600 },
-  caption: { family: 'Instrument Sans', weight: 600 },
+  price: { family: 'Chango', weight: 400 },
+  caption: { family: 'B612 Mono', weight: 700 },
 } as const
 
 export interface PrintFont {

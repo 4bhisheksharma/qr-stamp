@@ -20,6 +20,7 @@ export function ResetButton({ section, iconOnly = false }: ResetButtonProps) {
   return (
     <Button
       size={iconOnly ? 'regular' : 'small'}
+      iconMotion="spin"
       disabled={!changed}
       aria-label={name}
       title={name}

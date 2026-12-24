@@ -15,7 +15,7 @@ export function ScanBadge({ status }: { status: ScanStatus }) {
   const { title, advice } = MESSAGES[status]
   return (
     <p className={styles.badge} data-status={status} role="status">
-      <strong>{title}</strong>
+      <strong key={status}>{title}</strong>
       {advice && <span>{advice}</span>}
     </p>
   )

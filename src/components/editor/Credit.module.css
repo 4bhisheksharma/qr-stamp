@@ -3,8 +3,22 @@
   border-top: 1px solid var(--line);
   background: var(--surface);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   text-align: center;
+}
+
+.heart {
+  display: inline-block;
+}
+
+.credit:hover .heart {
+  animation: beat 700ms ease-in-out infinite;
+}
+
+@keyframes beat {
+  30% {
+    transform: scale(1.25);
+  }
 }
 
 .credit a {

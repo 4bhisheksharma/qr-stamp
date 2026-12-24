@@ -10,7 +10,7 @@ export function Header() {
   const canRedo = useStudio((state) => state.history.future.length > 0)
   const { undo, redo, randomize, startOver } = useStudio.getState()
   const { sound, toggleSound } = useOutput()
-  const soundLabel = sound ? 'Turn printer sound off' : 'Turn printer sound on'
+  const soundLabel = sound ? 'Turn sound off' : 'Turn sound on'
   return (
     <header className={styles.header}>
       <img src="/favicon.svg" alt="" width="26" height="26" />
@@ -18,17 +18,35 @@ export function Header() {
       <Button onClick={toggleSound} aria-label={soundLabel} title={soundLabel}>
         {sound ? <SoundOnIcon /> : <SoundOffIcon />}
       </Button>
-      <Button onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo">
+      <Button iconMotion="back" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo">
         <UndoIcon />
       </Button>
-      <Button onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo">
+      <Button
+        iconMotion="forward"
+        onClick={redo}
+        disabled={!canRedo}
+        aria-label="Redo"
+        title="Redo"
+      >
         <RedoIcon />
       </Button>
-      <Button onClick={startOver} aria-label="Reset all" title="Reset all, but keep the link">
+      <Button
+        iconMotion="spin"
+        onClick={startOver}
+        aria-label="Reset all"
+        title="Reset all, but keep the link"
+      >
         <ResetIcon />
         <span className={styles.text}>Reset all</span>
       </Button>
-      <Button variant="primary" onClick={randomize} aria-label="Shuffle" title="Shuffle the look">
+      <Button
+        iconMotion="shake"
+        data-sound="shuffle"
+        variant="primary"
+        onClick={randomize}
+        aria-label="Shuffle"
+        title="Shuffle the look"
+      >
         <ShuffleIcon />
         <span className={styles.text}>Shuffle</span>
       </Button>

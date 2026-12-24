@@ -14,6 +14,8 @@ export function Lever({ label, disabled, onPull }: LeverProps) {
     <button
       type="button"
       className={styles.lever}
+      // The printer sound starts with its own clunk.
+      data-sound="none"
       data-pulled={pulled}
       disabled={disabled}
       onClick={() => {

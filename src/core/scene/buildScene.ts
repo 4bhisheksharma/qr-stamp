@@ -134,7 +134,7 @@ function footerOps(
   let priceWidth = 0
   if (price) {
     const font = PRINT_FONTS.price
-    const size = fitText(price, font, 64, 210)
+    const size = fitText(price, font, 58, 210)
     priceWidth = measure(price, font, size) + 24
     ops.push({
       kind: 'text',
@@ -148,7 +148,7 @@ function footerOps(
   }
   if (caption) {
     const font = PRINT_FONTS.caption
-    const size = fitText(caption, font, 32, right - left - priceWidth)
+    const size = fitText(caption, font, 27, right - left - priceWidth)
     ops.push({
       kind: 'text',
       text: caption,

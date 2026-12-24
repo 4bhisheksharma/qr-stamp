@@ -13,8 +13,9 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@fontsource/bodoni-moda": "^5.3.1",
-    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/b612-mono": "^5.3.1",
+    "@fontsource/chango": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
     "qrcode-generator": "^2.0.4",

@@ -19,10 +19,22 @@
   height: 8px;
   border-radius: 50%;
   background: var(--signal);
+  transition: background-color 200ms;
+}
+
+.badge[data-status='checking']::before {
+  animation: pulse 700ms ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(0.55);
+  }
 }
 
 .badge strong {
-  font-weight: 600;
+  font-weight: 700;
+  animation: settle 180ms ease-out;
 }
 
 .badge[data-status='locked'] {
@@ -36,4 +48,11 @@
 .badge[data-status='lost'],
 .badge[data-status='too-long'] {
   --signal: var(--bad);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }

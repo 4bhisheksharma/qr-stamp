@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { ART_SIZE, prepareArt, sampleModules } from '../core/art/adjust'
 import { getSampleArt } from '../core/art/samples'
 import type { Artwork } from '../core/export/artwork'
@@ -15,7 +15,8 @@ export type ArtworkResult =
  * a dot dial does not re-encode the link or reprocess the picture.
  */
 export function useArtwork(): ArtworkResult {
-  const settings = useSettings()
+  // The preview may trail a fast drag by a frame or two, so the slider itself never waits for it.
+  const settings = useDeferredValue(useSettings())
   const uploads = useStudio((state) => state.uploads)
   const fontsReady = usePrintFonts()
 

@@ -1,5 +1,5 @@
-import captionUrl from '@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2?url'
-import priceUrl from '@fontsource/bodoni-moda/files/bodoni-moda-latin-600-normal.woff2?url'
+import captionUrl from '@fontsource/b612-mono/files/b612-mono-latin-700-normal.woff2?url'
+import priceUrl from '@fontsource/chango/files/chango-latin-400-normal.woff2?url'
 import { fontStack, PRINT_FONTS, type PrintFont } from '../../config/fonts'
 import type { Scene } from '../scene/types'
 

@@ -45,6 +45,11 @@
   height: 3px;
   border-radius: 2px;
   background: #a3aaa2;
+  transition: background-color 120ms;
+}
+
+.option:active .face {
+  translate: 0 3px;
 }
 
 .option input:checked + .face {

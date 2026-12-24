@@ -16,9 +16,7 @@
 }
 
 .heading h2 {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font: 400 1rem/1.2 var(--font-sign);
 }
 
 /* Keep in step with the compact layout in App.module.css. */
@@ -35,6 +33,10 @@
     border-top: 0;
   }
 
+  .section[data-active='true'] {
+    animation: arrive 180ms ease-out;
+  }
+
   .section[data-active='false'] {
     visibility: hidden;
   }
@@ -48,5 +50,12 @@
 @media (max-height: 599px) and (min-width: 640px) {
   .section {
     padding-block: 6px;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }

@@ -14,8 +14,7 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--ink);
-  font: 0.8125rem/1.4 var(--font);
-  -webkit-font-smoothing: antialiased;
+  font: 0.75rem/1.45 var(--font-body);
 }
 
 h1,
@@ -46,6 +45,19 @@ p {
 /* A list of sliders and switches: one column beside the preview, two in the compact layout. */
 .setting-list {
   display: grid;
+}
+
+/* Settings that a switch reveals */
+.reveal {
+  grid-column: 1 / -1;
+  animation: reveal 200ms ease-out;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 @media (max-width: 1199px), (max-height: 599px) {

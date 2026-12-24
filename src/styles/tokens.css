@@ -19,8 +19,20 @@
   --tomato: #cf3426;
   --chrome: linear-gradient(100deg, #fafbf9, #a7ada6 45%, #e6e9e4 60%, #8b918a);
 
+  --tube: #0b1812;
+  --phosphor: #8dffb2;
+  --fader:
+    linear-gradient(90deg, transparent 5px, var(--tomato) 5px 8px, transparent 8px),
+    repeating-linear-gradient(90deg, #fbfcfa 0 1px, #aeb4ad 1px 3px);
+  --fader-shadow: 0 0 0 1px var(--soot), 0 2px 4px rgb(0 0 0 / 0.4);
+
+  /* Overshoots a little, like something on a spring */
+  --spring: cubic-bezier(0.3, 1.6, 0.6, 1);
+
   --radius: 8px;
-  --font: 'Instrument Sans', system-ui, sans-serif;
+  --font-sign: 'Chango', sans-serif;
+  --font-body: 'B612 Mono', ui-monospace, monospace;
+  --font-readout: 'VT323', ui-monospace, monospace;
 
   /* Heights that shrink on short windows so the editor always fits on one screen. */
   --control: 42px;
