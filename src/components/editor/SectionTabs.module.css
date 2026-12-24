@@ -1,7 +1,6 @@
 .bar {
   display: flex;
   border-block: 1px solid var(--line);
-  background: var(--surface);
 }
 
 .tabs {

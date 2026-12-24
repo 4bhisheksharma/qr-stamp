@@ -34,10 +34,13 @@ export function buildScene(
     const box = { x: inset, y: inset, width: width - inset * 2, height: height - inset * 2, radius }
     ops.push({ kind: 'outline', box, color: settings.ink, lineWidth })
   }
-  ops.push({ kind: 'art', box: { ...code, radius: layout.module } })
+  const codeBox = { ...code, radius: layout.module }
+  ops.push({ kind: 'art', box: codeBox })
   ops.push(...dotOps(matrix, brightness, settings, layout))
   ops.push(...markerOps(matrix, settings, layout))
   if (style.hasFooter) ops.push(...footerOps(caption, price, settings, layout))
+
+  ops.push({ kind: 'grain', code: codeBox })
 
   const scene: Scene = {
     width,
@@ -148,12 +151,13 @@ function footerOps(
   }
   if (caption) {
     const font = PRINT_FONTS.caption
-    const size = fitText(caption, font, 27, right - left - priceWidth)
+    const size = fitText(caption, font, price ? 27 : 31, right - left - priceWidth)
     ops.push({
       kind: 'text',
       text: caption,
-      at: { x: left, y: baseline(size) },
-      align: 'left',
+      // On its own, the caption sits in the middle.
+      at: { x: price ? left : (left + right) / 2, y: baseline(size) },
+      align: price ? 'left' : 'center',
       font,
       size,
       color: ink,

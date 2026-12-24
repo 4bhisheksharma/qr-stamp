@@ -20,7 +20,10 @@ const SMALL_PIXELS_PER_MODULE = [3.5, 3.7]
 /** Shrinking to these and enlarging again loses about as much detail as a slightly soft camera. */
 const SOFT_PIXELS_PER_MODULE = [2.5, 2.4, 2.65]
 
-/** Three views of the artwork, from easy to hard: up close, far away, and out of focus. */
+/** Scale of the default download, where fine detail such as paper grain is at its clearest. */
+const DOWNLOAD_SCALE = 2
+
+/** Four views of the artwork: up close, as downloaded, far away, and out of focus. */
 export function createScanViews(scene: Scene, art: Surface, moduleSize: number): ScanView[] {
   const sharpScale = SHARP_PIXELS_PER_MODULE / moduleSize
   const sharp = renderToCanvas(scene, art, { scale: sharpScale, backdrop: '#ffffff' })
@@ -28,6 +31,7 @@ export function createScanViews(scene: Scene, art: Surface, moduleSize: number):
     resize(sharp, pixelsPerModule / SHARP_PIXELS_PER_MODULE)
   return [
     [readPixels(sharp)],
+    [readPixels(renderToCanvas(scene, art, { scale: DOWNLOAD_SCALE, backdrop: '#ffffff' }))],
     SMALL_PIXELS_PER_MODULE.map((size) => readPixels(shrink(size))),
     SOFT_PIXELS_PER_MODULE.map((size) => readPixels(resize(shrink(size), 2))),
   ]

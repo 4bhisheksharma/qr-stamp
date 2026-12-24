@@ -3,7 +3,6 @@ import {
   INKS,
   PAPERS,
   RANDOM_CAPTIONS,
-  RANDOM_PRICES,
   SAMPLES,
   SHAPES,
   type Option,
@@ -25,7 +24,10 @@ function pickOther<T extends string>(
   return pick(others, random).value
 }
 
-/** A new look for the same link. Tone and dot settings stay put so the result still scans. */
+/**
+ * A new look for the same link. Tone and dot settings stay put so the result still scans, and a
+ * price only ever appears when someone types one.
+ */
 export function randomizeLook(settings: Settings, random: Random = Math.random): Partial<Settings> {
   const framed = FRAMES.filter((frame) => frame.value !== 'bare')
   return {
@@ -36,6 +38,5 @@ export function randomizeLook(settings: Settings, random: Random = Math.random):
     paper: pickOther(PAPERS, settings.paper, random),
     frame: pick(framed, random).value,
     caption: pick(RANDOM_CAPTIONS, random),
-    price: pick(RANDOM_PRICES, random),
   }
 }

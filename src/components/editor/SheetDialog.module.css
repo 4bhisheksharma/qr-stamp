@@ -4,6 +4,7 @@
   padding: 22px;
   border: 0;
   border-radius: 14px;
+  background: var(--paper);
   color: inherit;
   box-shadow: 0 24px 64px rgb(22 25 29 / 0.3);
 }

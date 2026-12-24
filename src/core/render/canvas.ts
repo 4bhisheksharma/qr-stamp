@@ -1,4 +1,5 @@
 import { fontStack } from '../../config/fonts'
+import { CODE_GRAIN, getPaperTexture, PAPER_TILE } from '../art/paperTexture'
 import { createSurface, getPainter, type Painter, type Surface } from '../canvas'
 import type { DrawOp, RoundedRect, Scene } from '../scene/types'
 import { dotOutline } from './shapes'
@@ -30,7 +31,7 @@ export function renderToCanvas(
   p.setTransform(width / scene.width, 0, 0, height / scene.height, 0, 0)
 
   drawPaper(p, scene)
-  for (const op of scene.ops) drawOp(p, op, art)
+  for (const op of scene.ops) drawOp(p, op, art, scene)
   if (backdrop) {
     p.globalCompositeOperation = 'destination-over'
     p.fillStyle = backdrop
@@ -61,7 +62,31 @@ function drawPaper(p: Painter, { width, height, paper }: Scene) {
   p.globalCompositeOperation = 'source-over'
 }
 
-function drawOp(p: Painter, op: DrawOp, art: Surface) {
+/** Only touches what is already painted, so the holes and rounded corners stay clear. */
+function drawGrain(p: Painter, { width, height }: Scene, code: RoundedRect) {
+  const texture = getPaperTexture()
+  const tile = () => {
+    for (let y = 0; y < height; y += PAPER_TILE)
+      for (let x = 0; x < width; x += PAPER_TILE) p.drawImage(texture, x, y, PAPER_TILE, PAPER_TILE)
+  }
+
+  p.save()
+  p.globalCompositeOperation = 'source-atop'
+  p.save()
+  traceRounded(p, code)
+  p.rect(0, 0, width, height)
+  p.clip('evenodd')
+  tile()
+  p.restore()
+
+  traceRounded(p, code)
+  p.clip()
+  p.globalAlpha = CODE_GRAIN
+  tile()
+  p.restore()
+}
+
+function drawOp(p: Painter, op: DrawOp, art: Surface, scene: Scene) {
   switch (op.kind) {
     case 'art':
       p.save()
@@ -85,6 +110,9 @@ function drawOp(p: Painter, op: DrawOp, art: Surface) {
       p.fillStyle = op.color
       traceDot(p, op)
       p.fill()
+      return
+    case 'grain':
+      drawGrain(p, scene, op.code)
       return
     case 'text':
       p.fillStyle = op.color

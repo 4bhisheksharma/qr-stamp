@@ -118,5 +118,3 @@ export const RANDOM_CAPTIONS = [
   'Go on, make my day',
   'Small square, big energy',
 ] as const
-
-export const RANDOM_PRICES = ['25¢', '50¢', '75¢', '$1', '$2', '£1', '€3'] as const

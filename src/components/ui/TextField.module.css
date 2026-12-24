@@ -19,13 +19,9 @@
   outline: 1px solid var(--ink);
 }
 
-.input[aria-invalid='true'] {
-  border-color: var(--bad);
-}
-
-.error {
-  margin-top: 5px;
-  color: var(--bad);
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 /* iOS zooms the page when a focused field is smaller than 16px. */

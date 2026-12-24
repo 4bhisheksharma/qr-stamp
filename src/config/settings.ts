@@ -76,7 +76,7 @@ export const DEFAULT_SETTINGS: Settings = {
   frame: 'stamp',
   paper: '#ffffff',
   caption: 'Dare you to scan',
-  price: '25¢',
+  price: '',
   perforation: 9,
 }
 

@@ -1,10 +1,13 @@
 import { fontStack } from '../../config/fonts'
+import { CODE_GRAIN, PAPER_TILE } from '../art/paperTexture'
 import type { DrawOp, RoundedRect, Scene } from '../scene/types'
 import { dotOutline } from './shapes'
 
 export interface SvgAssets {
   /** The prepared picture as a data URL. */
   artUrl: string
+  /** One tile of paper grain as a data URL. */
+  grainUrl: string
   /** @font-face rules for the printed text, or an empty string. */
   fontCss: string
 }
@@ -18,17 +21,20 @@ const ENTITIES: Record<string, string> = {
 }
 export const escapeXml = (text: string) => text.replace(/[&<>"']/g, (char) => ENTITIES[char])
 
+const ANCHORS = { left: 'start', center: 'middle', right: 'end' } as const
+
 const n = (value: number) => String(Math.round(value * 100) / 100)
 
 const boxAttributes = ({ x, y, width, height, radius }: RoundedRect) =>
   `x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" rx="${n(radius)}"`
 
-export function renderToSvg(scene: Scene, { artUrl, fontCss }: SvgAssets): string {
+export function renderToSvg(scene: Scene, { artUrl, grainUrl, fontCss }: SvgAssets): string {
   const { width, height } = scene
   const artBox = scene.ops.find((op) => op.kind === 'art')?.box
   const defs = [
     fontCss && `<style>${fontCss}</style>`,
     scene.paper.holes.length > 0 && perforationMask(scene),
+    `<pattern id="grain" width="${PAPER_TILE}" height="${PAPER_TILE}" patternUnits="userSpaceOnUse"><image href="${grainUrl}" width="${PAPER_TILE}" height="${PAPER_TILE}"/></pattern>`,
     artBox && `<clipPath id="art"><rect ${boxAttributes(artBox)}/></clipPath>`,
   ].filter(Boolean)
 
@@ -36,7 +42,7 @@ export function renderToSvg(scene: Scene, { artUrl, fontCss }: SvgAssets): strin
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(width)} ${n(height)}" width="${n(width)}" height="${n(height)}">`,
     `<defs>${defs.join('')}</defs>`,
     paper(scene),
-    ...scene.ops.map((op) => element(op, artUrl)),
+    ...scene.ops.map((op) => element(op, artUrl, scene)),
     '</svg>',
   ].join('')
 }
@@ -48,12 +54,33 @@ function perforationMask({ width, height, paper: { holes, holeRadius } }: Scene)
   return `<mask id="perforation"><rect width="${n(width)}" height="${n(height)}" fill="#fff"/>${circles.join('')}</mask>`
 }
 
-function paper({ width, height, paper: { color, radius, holes } }: Scene) {
-  const mask = holes.length ? ' mask="url(#perforation)"' : ''
-  return `<rect ${boxAttributes({ x: 0, y: 0, width, height, radius })} fill="${color}"${mask}/>`
+const paperMask = ({ paper }: Scene) => (paper.holes.length ? ' mask="url(#perforation)"' : '')
+
+const paperBox = ({ width, height, paper: { radius } }: Scene): RoundedRect => ({
+  x: 0,
+  y: 0,
+  width,
+  height,
+  radius,
+})
+
+const paper = (scene: Scene) =>
+  `<rect ${boxAttributes(paperBox(scene))} fill="${scene.paper.color}"${paperMask(scene)}/>`
+
+function grain(scene: Scene, code: RoundedRect) {
+  const around = `<path d="${roundedPath(paperBox(scene))}${roundedPath(code)}" fill="url(#grain)" fill-rule="evenodd"/>`
+  const over = `<rect ${boxAttributes(code)} fill="url(#grain)" opacity="${CODE_GRAIN}"/>`
+  return `<g${paperMask(scene)}>${around}${over}</g>`
 }
 
-function element(op: DrawOp, artUrl: string): string {
+function roundedPath({ x, y, width, height, radius }: RoundedRect) {
+  const corner = (dx: number, dy: number) =>
+    `a${n(radius)} ${n(radius)} 0 0 1 ${n(dx * radius)} ${n(dy * radius)}`
+  const [across, down] = [n(width - radius * 2), n(height - radius * 2)]
+  return `M${n(x + radius)} ${n(y)}h${across}${corner(1, 1)}v${down}${corner(-1, 1)}h-${across}${corner(-1, -1)}v-${down}${corner(1, -1)}Z`
+}
+
+function element(op: DrawOp, artUrl: string, scene: Scene): string {
   switch (op.kind) {
     case 'art': {
       const { x, y, width, height } = op.box
@@ -65,8 +92,10 @@ function element(op: DrawOp, artUrl: string): string {
       return `<rect ${boxAttributes(op.box)} fill="none" stroke="${op.color}" stroke-width="${n(op.lineWidth)}"/>`
     case 'dot':
       return dot(op)
+    case 'grain':
+      return grain(scene, op.code)
     case 'text': {
-      const anchor = op.align === 'right' ? 'end' : 'start'
+      const anchor = ANCHORS[op.align]
       const family = escapeXml(fontStack(op.font))
       return `<text x="${n(op.at.x)}" y="${n(op.at.y)}" text-anchor="${anchor}" font-family="${family}" font-weight="${op.font.weight}" font-size="${n(op.size)}" fill="${op.color}">${escapeXml(op.text)}</text>`
     }

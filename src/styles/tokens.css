@@ -1,10 +1,11 @@
 :root {
   --ink: #16191d;
-  --muted: #59616b;
-  --surface: #ffffff;
-  --field: #f0f2f4;
-  --line: #e4e7ea;
-  --line-strong: #cdd2d8;
+  --muted: #57564f;
+  --page: #f5f3ee;
+  --surface: #fdfcfa;
+  --field: #ebe9e3;
+  --line: #dcd9d1;
+  --line-strong: #c4c0b6;
 
   --good: #1a7a48;
   --warn: #a15c00;

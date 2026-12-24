@@ -20,11 +20,13 @@ export type DrawOp =
   | { kind: 'fill'; box: RoundedRect; color: string }
   | { kind: 'outline'; box: RoundedRect; color: string; lineWidth: number }
   | { kind: 'dot'; shape: DotShape; center: Point; size: number; color: string }
+  /** Paper grain over everything drawn so far, kept faint inside `code` so it still scans. */
+  | { kind: 'grain'; code: RoundedRect }
   | {
       kind: 'text'
       text: string
       at: Point
-      align: 'left' | 'right'
+      align: 'left' | 'center' | 'right'
       font: PrintFont
       size: number
       color: string

@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { composeFixture } from '../../test/fixtures'
 import { renderToSvg } from './svg'
 
-const assets = { artUrl: 'data:image/png;base64,AAAA', fontCss: '' }
+const assets = {
+  artUrl: 'data:image/png;base64,AAAA',
+  grainUrl: 'data:image/png;base64,BBBB',
+  fontCss: '',
+}
 
 describe('renderToSvg', () => {
   it('escapes printed text', () => {

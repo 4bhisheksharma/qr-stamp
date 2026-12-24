@@ -1,5 +1,6 @@
 import { FRAMES, PAPERS, TEXT_LIMITS } from '../../config/options'
 import { useSetting, useStudio } from '../../store/studio'
+import { GrowingField } from '../ui/GrowingField'
 import { Segmented } from '../ui/Segmented'
 import { Slider } from '../ui/Slider'
 import { Swatches } from '../ui/Swatches'
@@ -31,8 +32,13 @@ export function FrameSection({ active }: { active: SectionId }) {
       </div>
       {frame !== 'bare' && (
         <div className={styles.texts}>
-          <TextField setting="caption" label="Caption" maxLength={TEXT_LIMITS.caption} />
-          <TextField setting="price" label="Price" maxLength={TEXT_LIMITS.price} />
+          <GrowingField setting="caption" label="Caption" maxLength={TEXT_LIMITS.caption} />
+          <TextField
+            setting="price"
+            label="Price"
+            placeholder="Optional"
+            maxLength={TEXT_LIMITS.price}
+          />
         </div>
       )}
     </Section>

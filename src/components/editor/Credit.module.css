@@ -1,7 +1,6 @@
 .credit {
   padding: 5px 16px max(5px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
-  background: var(--surface);
   color: var(--muted);
   font-size: 0.6875rem;
   text-align: center;

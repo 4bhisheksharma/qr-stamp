@@ -4,6 +4,9 @@ import { composeFixture } from '../../test/fixtures'
 import { countReadable } from './decode'
 import { createScanViews } from './variants'
 
+/** Up close, as downloaded, far away and out of focus. */
+const VIEWS = 4
+
 function readable(patch: Parameters<typeof composeFixture>[0]) {
   const { scene, art, moduleSize, settings } = composeFixture(patch)
   return countReadable(createScanViews(scene, art.surface, moduleSize), settings.text)
@@ -17,24 +20,24 @@ const looks = SHAPES.flatMap((shape) =>
 
 describe('default artwork decodes back to its text', () => {
   it.each(looks)('$shape dots, $frame frame, $art picture', (look) => {
-    expect(readable(look)).toBe(3)
+    expect(readable(look)).toBe(VIEWS)
   })
 
   it.each(INKS.flatMap((ink) => PAPERS.map((paper) => ({ ink: ink.value, paper: paper.value }))))(
     '$ink ink on $paper paper',
-    (colors) => expect(readable(colors)).toBe(3),
+    (colors) => expect(readable(colors)).toBe(VIEWS),
   )
 
-  it.each(DETAILS)('$label detail', ({ value }) => expect(readable({ detail: value })).toBe(3))
+  it.each(DETAILS)('$label detail', ({ value }) => expect(readable({ detail: value })).toBe(VIEWS))
 
   it('still flags dots that are too small to read', () => {
     for (const { value: art } of SAMPLES) {
       const tiny = { art, dotSize: 0.3, minDot: 0.15, spotDots: 0.2 }
-      expect(readable(tiny)).toBeLessThan(3)
+      expect(readable(tiny)).toBeLessThan(VIEWS)
     }
   })
 
   it('handles text beyond plain ASCII', () => {
-    expect(readable({ text: 'नमस्ते · café · 🚀' })).toBe(3)
+    expect(readable({ text: 'नमस्ते · café · 🚀' })).toBe(VIEWS)
   })
 })

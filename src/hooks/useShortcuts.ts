@@ -7,6 +7,7 @@ export function useShortcuts(): void {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey)) return
       if (event.target instanceof HTMLInputElement && event.target.type === 'text') return
+      if (event.target instanceof HTMLTextAreaElement) return
       if (document.querySelector('dialog[open]')) return
 
       const key = event.key.toLowerCase()

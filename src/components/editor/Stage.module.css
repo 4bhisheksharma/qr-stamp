@@ -7,12 +7,21 @@
   min-height: 0;
   padding: 28px 28px 16px;
   overflow: hidden;
-  background: var(--field);
+  isolation: isolate;
+}
+
+/* The page's grain shows through the wash of colour, like ink soaked into paper. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-grain, none) 0 0 / var(--paper-grain-size, 300px);
 }
 
 .backdrop {
   position: absolute;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   opacity: 0.55;
