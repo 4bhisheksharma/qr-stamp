@@ -1,5 +1,26 @@
 .texts {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 92px;
-  gap: 10px;
+  gap: min(10px, var(--gap)) 10px;
+}
+
+.watermark {
+  grid-column: 1 / -1;
+}
+
+/* A phone on its side has no height for another row, so the switch stands beside the texts. */
+@media (max-height: 599px) and (min-width: 640px) {
+  .texts {
+    grid-template-columns: minmax(0, 1fr) 80px auto;
+  }
+
+  .watermark {
+    grid-column: auto;
+  }
+
+  .watermark button {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+  }
 }

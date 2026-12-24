@@ -12,7 +12,7 @@ export const TOUR: readonly TourStep[] = [
   {
     target: 'link',
     title: 'Add your link',
-    body: 'Type or paste a web address, or any text. Coarse is the easiest to scan. Fine shows more of the picture.',
+    body: 'Type or paste a web address, or any text. Already have a QR code? Read QR copies the text from a picture of it.',
   },
   {
     target: 'picture',
@@ -27,7 +27,7 @@ export const TOUR: readonly TourStep[] = [
   {
     target: 'frame',
     title: 'Frame it',
-    body: 'Make it a stamp, a card or just the code. Then choose a paper and write a caption.',
+    body: 'Make it a stamp, a card or just the code. Then choose a paper, write a caption, and switch the little watermark on or off.',
   },
   {
     target: 'preview',

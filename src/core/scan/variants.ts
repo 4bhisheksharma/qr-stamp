@@ -48,7 +48,7 @@ function resize(source: Surface, factor: number): Surface {
   return target
 }
 
-function readPixels(surface: Surface): ScanImage {
+export function readPixels(surface: Surface): ScanImage {
   const { width, height } = surface
   const { data } = getPainter(surface).getImageData(0, 0, width, height)
   return { width, height, pixels: new Uint8ClampedArray(data) }

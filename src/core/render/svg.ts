@@ -94,6 +94,8 @@ function element(op: DrawOp, artUrl: string, scene: Scene): string {
       return dot(op)
     case 'grain':
       return grain(scene, op.code)
+    case 'icon':
+      return `<path d="${op.path}" transform="translate(${n(op.at.x)} ${n(op.at.y)}) scale(${n(op.scale)})" fill="${op.color}" fill-rule="evenodd"/>`
     case 'text': {
       const anchor = ANCHORS[op.align]
       const family = escapeXml(fontStack(op.font))

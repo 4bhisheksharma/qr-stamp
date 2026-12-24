@@ -22,6 +22,8 @@ export type DrawOp =
   | { kind: 'dot'; shape: DotShape; center: Point; size: number; color: string }
   /** Paper grain over everything drawn so far, kept faint inside `code` so it still scans. */
   | { kind: 'grain'; code: RoundedRect }
+  /** A small filled drawing. Overlapping outlines cut holes in it. */
+  | { kind: 'icon'; path: string; at: Point; scale: number; color: string }
   | {
       kind: 'text'
       text: string

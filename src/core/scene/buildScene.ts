@@ -5,8 +5,11 @@ import { ModuleRole, type QrMatrix } from '../qr/matrix'
 import { dotScale } from './dots'
 import { FRAME_STYLES, layoutScene, perforate, QUIET_MODULES, type SceneLayout } from './layout'
 import type { DrawOp, RoundedRect, Scene } from './types'
+import { watermarkOps } from './watermark'
 
 const STRUCTURAL_SCALE = 0.94
+/** Height the caption gives up, so that it never touches the watermark below it. */
+const WATERMARK_ROOM = 22
 
 export type SceneSettings = Omit<Settings, 'text' | 'detail' | 'art'>
 
@@ -25,7 +28,8 @@ export function buildScene(
   const style = FRAME_STYLES[settings.frame]
   const caption = settings.caption.trim()
   const price = settings.price.trim()
-  const layout = layoutScene(settings.frame, matrix.size, Boolean(caption || price))
+  const footer = caption || price ? 'text' : settings.watermark ? 'mark' : 'none'
+  const layout = layoutScene(settings.frame, matrix.size, footer)
   const { width, height, code } = layout
 
   const ops: DrawOp[] = []
@@ -38,7 +42,10 @@ export function buildScene(
   ops.push({ kind: 'art', box: codeBox })
   ops.push(...dotOps(matrix, brightness, settings, layout))
   ops.push(...markerOps(matrix, settings, layout))
-  if (style.hasFooter) ops.push(...footerOps(caption, price, settings, layout))
+  if (style.hasFooter) {
+    ops.push(...footerOps(caption, price, settings, layout))
+    if (settings.watermark) ops.push(...watermarkOps(height, style, settings.ink))
+  }
 
   ops.push({ kind: 'grain', code: codeBox })
 
@@ -122,12 +129,13 @@ function markerOps(
 function footerOps(
   caption: string,
   price: string,
-  { ink, frame }: SceneSettings,
+  { ink, frame, watermark }: SceneSettings,
   layout: SceneLayout,
 ) {
   const { code, module, height } = layout
   const top = code.y + code.height + module * QUIET_MODULES
-  const middle = (top + height - FRAME_STYLES[frame].edge) / 2
+  const bottom = height - FRAME_STYLES[frame].edge - (watermark ? WATERMARK_ROOM : 0)
+  const middle = (top + bottom) / 2
   // Capital letters are roughly 0.7 of the font size tall.
   const baseline = (size: number) => middle + size * 0.35
   const left = code.x

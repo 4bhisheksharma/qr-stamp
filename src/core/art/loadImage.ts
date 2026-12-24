@@ -1,30 +1,30 @@
 import { createSurface, getPainter, type Surface } from '../canvas'
 
-const MAX_SIDE = 1024
+const PICTURE_SIDE = 1024
 
-/** Decodes an image file into a surface no larger than 1024 pixels a side. */
-export async function loadImageFile(file: File): Promise<Surface> {
+/** Decodes an image file into a surface no larger than `maxSide` pixels a side. */
+export async function loadImageFile(file: File, maxSide = PICTURE_SIDE): Promise<Surface> {
   if (!file.type.startsWith('image/')) throw new Error('That file is not a picture.')
 
   const url = URL.createObjectURL(file)
   try {
-    return await decodePicture(url)
+    return await decodePicture(url, maxSide)
   } finally {
     URL.revokeObjectURL(url)
   }
 }
 
 /** Draws the picture behind a URL onto a surface. */
-export async function decodePicture(url: string): Promise<Surface> {
+export async function decodePicture(url: string, maxSide = PICTURE_SIDE): Promise<Surface> {
   const image = new Image()
   image.src = url
   await image.decode().catch(() => {
     throw new Error('That picture could not be opened. Try a PNG or JPG.')
   })
   // An SVG without a fixed size reports zero, so give it a square.
-  const naturalWidth = image.naturalWidth || MAX_SIDE
-  const naturalHeight = image.naturalHeight || MAX_SIDE
-  const shrink = Math.min(1, MAX_SIDE / Math.max(naturalWidth, naturalHeight))
+  const naturalWidth = image.naturalWidth || maxSide
+  const naturalHeight = image.naturalHeight || maxSide
+  const shrink = Math.min(1, maxSide / Math.max(naturalWidth, naturalHeight))
   const width = Math.max(1, Math.round(naturalWidth * shrink))
   const height = Math.max(1, Math.round(naturalHeight * shrink))
   const surface = createSurface(width, height)

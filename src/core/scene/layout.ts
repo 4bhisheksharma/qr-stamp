@@ -2,18 +2,24 @@ import type { FrameId } from '../../config/settings'
 import type { Point, Rect } from './types'
 
 export const SCENE_WIDTH = 600
-const HEIGHT_WITH_FOOTER = 740
+/** Height of the paper for what is printed under the code. */
+const HEIGHTS = { text: 740, mark: 650, none: SCENE_WIDTH } as const
+
+/** What is printed under the code: a caption or price, only the watermark, or nothing. */
+export type Footer = keyof typeof HEIGHTS
 
 /** Clear space a scanner needs around the code, in modules, per the QR specification. */
 export const QUIET_MODULES = 4
 
-interface FrameStyle {
+export interface FrameStyle {
   /** Distance from the paper edge to the inner side of the border line. */
   edge: number
   border: { inset: number; lineWidth: number; radius: number } | null
   paperRadius: number
   perforated: boolean
   hasFooter: boolean
+  /** Distance from the paper's left and bottom edges to the watermark. */
+  markInset: number
 }
 
 export const FRAME_STYLES: Record<FrameId, FrameStyle> = {
@@ -23,6 +29,7 @@ export const FRAME_STYLES: Record<FrameId, FrameStyle> = {
     paperRadius: 0,
     perforated: true,
     hasFooter: true,
+    markInset: 38,
   },
   card: {
     edge: 6,
@@ -30,8 +37,16 @@ export const FRAME_STYLES: Record<FrameId, FrameStyle> = {
     paperRadius: 36,
     perforated: false,
     hasFooter: true,
+    markInset: 24,
   },
-  bare: { edge: 0, border: null, paperRadius: 0, perforated: false, hasFooter: false },
+  bare: {
+    edge: 0,
+    border: null,
+    paperRadius: 0,
+    perforated: false,
+    hasFooter: false,
+    markInset: 0,
+  },
 }
 
 export interface SceneLayout {
@@ -42,14 +57,14 @@ export interface SceneLayout {
 }
 
 /** Sizes the code so that exactly four modules of clear paper always surround it. */
-export function layoutScene(frame: FrameId, modules: number, footerUsed: boolean): SceneLayout {
+export function layoutScene(frame: FrameId, modules: number, footer: Footer): SceneLayout {
   const { edge, hasFooter } = FRAME_STYLES[frame]
   const module = (SCENE_WIDTH - edge * 2) / (modules + QUIET_MODULES * 2)
   const inset = edge + module * QUIET_MODULES
   const side = module * modules
   return {
     width: SCENE_WIDTH,
-    height: hasFooter && footerUsed ? HEIGHT_WITH_FOOTER : SCENE_WIDTH,
+    height: HEIGHTS[hasFooter ? footer : 'none'],
     module,
     code: { x: inset, y: inset, width: side, height: side },
   }

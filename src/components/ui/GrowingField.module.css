@@ -2,6 +2,23 @@
   min-width: 0;
 }
 
+/* The button may be taller than the label without pushing the field down. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.head button {
+  margin-block: -4px 5px;
+}
+
+.head svg {
+  width: 13px;
+  height: 13px;
+}
+
 .sizer {
   --line: 1.45em;
   --lines: 5;

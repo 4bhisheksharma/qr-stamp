@@ -1,7 +1,8 @@
-import { useId, useRef } from 'react'
+import { useId } from 'react'
 import { SAMPLES } from '../../config/options'
 import type { NumericKey } from '../../config/settings'
 import { getSampleArt } from '../../core/art/samples'
+import { usePicturePicker } from '../../hooks/usePicturePicker'
 import { loadPicture, removePicture } from '../../store/pictures'
 import { useSetting, useStudio } from '../../store/studio'
 import { PictureTile, UploadTile } from '../ui/PictureTile'
@@ -18,7 +19,7 @@ export function PictureSection({ active }: { active: SectionId }) {
   const art = useSetting('art')
   const uploads = useStudio((state) => state.uploads)
   const { change } = useStudio.getState()
-  const filePicker = useRef<HTMLInputElement>(null)
+  const { picker, open } = usePicturePicker(loadPicture)
   const name = useId()
   const tiles = 1 + uploads.length + SAMPLES.length
 
@@ -30,10 +31,7 @@ export function PictureSection({ active }: { active: SectionId }) {
         role="radiogroup"
         aria-label="Picture"
       >
-        <UploadTile
-          label={uploads.length ? 'New' : 'Upload'}
-          onClick={() => filePicker.current?.click()}
-        />
+        <UploadTile label={uploads.length ? 'New' : 'Upload'} onClick={open} />
         {uploads.toReversed().map(({ id, picture }, index) => (
           <PictureTile
             key={id}
@@ -56,17 +54,7 @@ export function PictureSection({ active }: { active: SectionId }) {
           />
         ))}
       </div>
-      <input
-        ref={filePicker}
-        type="file"
-        accept="image/*"
-        hidden
-        onChange={(event) => {
-          void loadPicture(event.target.files?.[0])
-          // Allows the same file to be chosen twice in a row.
-          event.target.value = ''
-        }}
-      />
+      {picker}
       <p className={styles.note}>Drop or paste one too. Saved only in this browser.</p>
       <div className="setting-list">
         {SLIDERS.map((setting) => (

@@ -20,7 +20,11 @@ export const SECTIONS = [
     label: 'Dots',
     settings: ['shape', 'ink', 'dotSize', 'minDot', 'spotlight', 'spotSize', 'spotDots'],
   },
-  { id: 'frame', label: 'Frame', settings: ['frame', 'paper', 'perforation', 'caption', 'price'] },
+  {
+    id: 'frame',
+    label: 'Frame',
+    settings: ['frame', 'paper', 'perforation', 'caption', 'price', 'watermark'],
+  },
   { id: 'print', label: 'Print', settings: [] },
 ] as const satisfies readonly SectionInfo[]
 

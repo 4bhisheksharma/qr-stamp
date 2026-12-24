@@ -114,6 +114,14 @@ function drawOp(p: Painter, op: DrawOp, art: Surface, scene: Scene) {
     case 'grain':
       drawGrain(p, scene, op.code)
       return
+    case 'icon':
+      p.save()
+      p.translate(op.at.x, op.at.y)
+      p.scale(op.scale, op.scale)
+      p.fillStyle = op.color
+      p.fill(new Path2D(op.path), 'evenodd')
+      p.restore()
+      return
     case 'text':
       p.fillStyle = op.color
       p.font = `${op.font.weight} ${op.size}px ${fontStack(op.font)}`

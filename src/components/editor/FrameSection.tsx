@@ -5,6 +5,7 @@ import { Segmented } from '../ui/Segmented'
 import { Slider } from '../ui/Slider'
 import { Swatches } from '../ui/Swatches'
 import { TextField } from '../ui/TextField'
+import { Toggle } from '../ui/Toggle'
 import styles from './FrameSection.module.css'
 import { Section } from './Section'
 import type { SectionId } from '../../config/sections'
@@ -12,6 +13,7 @@ import type { SectionId } from '../../config/sections'
 export function FrameSection({ active }: { active: SectionId }) {
   const frame = useSetting('frame')
   const paper = useSetting('paper')
+  const watermark = useSetting('watermark')
   const { change } = useStudio.getState()
   return (
     <Section id="frame" active={active}>
@@ -39,6 +41,9 @@ export function FrameSection({ active }: { active: SectionId }) {
             placeholder="Optional"
             maxLength={TEXT_LIMITS.price}
           />
+          <div className={styles.watermark}>
+            <Toggle label="Watermark" on={watermark} onChange={(on) => change({ watermark: on })} />
+          </div>
         </div>
       )}
     </Section>

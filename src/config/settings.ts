@@ -48,6 +48,8 @@ export interface Settings extends Record<NumericKey, number> {
   paper: PaperColor
   caption: string
   price: string
+  /** The small maker's mark in the corner of the paper. */
+  watermark: boolean
 }
 
 export interface SheetSettings {
@@ -78,6 +80,7 @@ export const DEFAULT_SETTINGS: Settings = {
   paper: '#ffffff',
   caption: 'Dare you to scan',
   price: '',
+  watermark: true,
   perforation: 9,
 }
 

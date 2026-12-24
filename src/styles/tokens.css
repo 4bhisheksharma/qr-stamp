@@ -55,6 +55,14 @@
   }
 }
 
+@media (min-height: 600px) and (max-height: 660px) {
+  :root {
+    --row: 24px;
+    --gap: 5px;
+    --pad: 8px;
+  }
+}
+
 /* Fingers need more room than a mouse. */
 @media (pointer: coarse) {
   :root {
