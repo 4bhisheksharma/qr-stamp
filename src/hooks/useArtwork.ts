@@ -1,4 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { SAMPLES } from '../config/options'
+import { isUploadId } from '../config/settings'
 import { ART_SIZE, prepareArt, sampleModules } from '../core/art/adjust'
 import { getSampleArt } from '../core/art/samples'
 import type { Artwork } from '../core/export/artwork'
@@ -26,8 +28,15 @@ export function useArtwork(): ArtworkResult {
     [text, settings.detail],
   )
 
-  const source =
-    settings.art === 'upload' ? uploads[settings.uploadIndex] : getSampleArt(settings.art)
+  const { art: artId } = settings
+  const source = useMemo(
+    () =>
+      isUploadId(artId)
+        ? // A removed picture can linger for one frame, because these settings trail the store.
+          (uploads.find(({ id }) => id === artId)?.picture ?? getSampleArt(SAMPLES[0].value))
+        : getSampleArt(artId),
+    [artId, uploads],
+  )
   const { zoom, panX, panY, brightness, contrast, saturation } = settings
   const art = useMemo(
     () => prepareArt(source, { zoom, panX, panY, brightness, contrast, saturation }),

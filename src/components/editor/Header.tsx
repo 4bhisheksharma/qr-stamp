@@ -2,10 +2,18 @@ import { BRAND } from '../../config/brand'
 import { useOutput } from '../../store/output'
 import { useStudio } from '../../store/studio'
 import { Button } from '../ui/Button'
-import { RedoIcon, ResetIcon, ShuffleIcon, SoundOffIcon, SoundOnIcon, UndoIcon } from '../ui/icons'
+import {
+  HelpIcon,
+  RedoIcon,
+  ResetIcon,
+  ShuffleIcon,
+  SoundOffIcon,
+  SoundOnIcon,
+  UndoIcon,
+} from '../ui/icons'
 import styles from './Header.module.css'
 
-export function Header() {
+export function Header({ onHelp }: { onHelp: () => void }) {
   const canUndo = useStudio((state) => state.history.past.length > 0)
   const canRedo = useStudio((state) => state.history.future.length > 0)
   const { undo, redo, randomize, startOver } = useStudio.getState()
@@ -15,6 +23,9 @@ export function Header() {
     <header className={styles.header}>
       <img src="/favicon.svg" alt="" width="26" height="26" />
       <h1 className={styles.name}>{BRAND.name}</h1>
+      <Button onClick={onHelp} aria-label="How to use" title="How to use">
+        <HelpIcon />
+      </Button>
       <Button onClick={toggleSound} aria-label={soundLabel} title={soundLabel}>
         {sound ? <SoundOnIcon /> : <SoundOffIcon />}
       </Button>

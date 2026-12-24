@@ -8,7 +8,7 @@ import type { DrawOp, RoundedRect, Scene } from './types'
 
 const STRUCTURAL_SCALE = 0.94
 
-export type SceneSettings = Omit<Settings, 'text' | 'detail' | 'art' | 'uploadIndex'>
+export type SceneSettings = Omit<Settings, 'text' | 'detail' | 'art'>
 
 export interface BuiltScene {
   scene: Scene

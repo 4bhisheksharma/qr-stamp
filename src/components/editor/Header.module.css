@@ -39,9 +39,17 @@
   }
 }
 
-@media (max-width: 359px) {
+/* No room for the name beside six buttons, so the logo stands in for it. */
+@media (max-width: 439px), (max-height: 599px) and (min-width: 640px) and (max-width: 739px) {
   .name {
     visibility: hidden;
     width: 0;
+  }
+}
+
+/* A phone on its side also shows the credit up here, so the buttons lose their words. */
+@media (max-height: 599px) and (min-width: 640px) and (max-width: 1023px) {
+  .text {
+    display: none;
   }
 }

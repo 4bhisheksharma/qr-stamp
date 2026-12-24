@@ -12,6 +12,7 @@ import type { SectionId } from './config/sections'
 import { SectionTabs } from './components/editor/SectionTabs'
 import { SheetDialog } from './components/editor/SheetDialog'
 import { Stage } from './components/editor/Stage'
+import { Tour } from './components/editor/Tour'
 import { sheetJob } from './core/export/printJob'
 import { useArtwork } from './hooks/useArtwork'
 import { useControlSounds } from './hooks/useControlSounds'
@@ -19,7 +20,7 @@ import { useImageDrop } from './hooks/useImageDrop'
 import { usePrinter } from './hooks/usePrinter'
 import { useScanCheck } from './hooks/useScanCheck'
 import { useShortcuts } from './hooks/useShortcuts'
-import { loadPicture } from './store/loadPicture'
+import { loadPicture } from './store/pictures'
 import { useOutput } from './store/output'
 import { useSetting } from './store/studio'
 
@@ -29,6 +30,7 @@ export function App() {
   const dropping = useImageDrop(loadPicture)
   const [active, setActive] = useState<SectionId>('link')
   const [settingUpSheet, setSettingUpSheet] = useState(false)
+  const [touring, setTouring] = useState(false)
   const printer = usePrinter()
   const sheet = useOutput((state) => state.sheet)
   const caption = useSetting('caption')
@@ -38,7 +40,7 @@ export function App() {
   const artwork = result.state === 'ready' ? result.artwork : null
   return (
     <div className={styles.app}>
-      <Header />
+      <Header onHelp={() => setTouring(true)} />
       <main className={styles.workspace}>
         <div className={styles.tabs}>
           <SectionTabs active={active} onSelect={setActive} />
@@ -71,6 +73,7 @@ export function App() {
           onClose={() => setSettingUpSheet(false)}
         />
       )}
+      {touring && <Tour onShowSection={setActive} onClose={() => setTouring(false)} />}
       <Notice />
     </div>
   )

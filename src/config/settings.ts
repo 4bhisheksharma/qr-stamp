@@ -18,7 +18,11 @@ type ValueOf<T extends readonly { value: unknown }[]> = T[number]['value']
 
 export type Detail = ValueOf<typeof DETAILS>
 export type SampleId = ValueOf<typeof SAMPLES>
-export type ArtId = SampleId | 'upload'
+export type UploadId = `upload-${string}`
+export type ArtId = SampleId | UploadId
+
+export const isUploadId = (art: ArtId): art is UploadId => art.startsWith('upload-')
+
 export type DotShape = ValueOf<typeof SHAPES>
 export type FrameId = ValueOf<typeof FRAMES>
 export type InkColor = ValueOf<typeof INKS>
@@ -37,8 +41,6 @@ export interface Settings extends Record<NumericKey, number> {
   text: string
   detail: Detail
   art: ArtId
-  /** Index into the list of loaded pictures, or -1 when none is loaded. */
-  uploadIndex: number
   shape: DotShape
   ink: InkColor
   spotlight: boolean
@@ -59,7 +61,6 @@ export const DEFAULT_SETTINGS: Settings = {
   text: AUTHOR.url,
   detail: 'standard',
   art: 'dunes',
-  uploadIndex: -1,
   zoom: 1,
   panX: 0,
   panY: 0,

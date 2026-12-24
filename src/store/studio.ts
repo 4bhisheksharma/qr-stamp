@@ -1,13 +1,19 @@
 import { create } from 'zustand'
-import { DEFAULT_SETTINGS, type Settings } from '../config/settings'
+import { DEFAULT_SETTINGS, isUploadId, type Settings, type UploadId } from '../config/settings'
 import type { Surface } from '../core/canvas'
-import { createHistory, record, redo, settle, undo, type History } from './history'
+import { createHistory, mapHistory, record, redo, settle, undo, type History } from './history'
 import { randomizeLook } from './randomize'
+import { MAX_PICTURES } from './savedPictures'
+
+export interface Upload {
+  id: UploadId
+  picture: Surface
+}
 
 interface StudioState {
   history: History<Settings>
-  /** Pictures loaded this visit. Settings point at them by index, so undo can go back to one. */
-  uploads: Surface[]
+  /** The person's own pictures, oldest first. Settings point at them by id. */
+  uploads: Upload[]
   /** A one-off change, such as pressing a key. */
   change: (patch: Partial<Settings>) => void
   /** A change that is still in progress, such as turning a dial. Ends with `settle`. */
@@ -19,7 +25,11 @@ interface StudioState {
   startOver: () => void
   /** Puts one group of settings back to its defaults. */
   resetSettings: (keys: readonly (keyof Settings)[]) => void
-  addUpload: (picture: Surface) => void
+  /** Adds a picture and switches to it. The oldest one makes way when there are too many. */
+  addUpload: (upload: Upload) => void
+  removeUpload: (id: UploadId) => void
+  /** Puts back pictures from an earlier visit without changing the design. */
+  restoreUploads: (uploads: Upload[]) => void
 }
 
 const NEUTRAL_POSITION = { zoom: 1, panX: 0, panY: 0 } as const
@@ -46,22 +56,32 @@ export const useStudio = create<StudioState>()((set) => {
     undo: () => edit(undo),
     redo: () => edit(redo),
     randomize: () => apply((settings) => randomizeLook(settings)),
-    startOver: () => apply(({ text, uploadIndex }) => ({ ...DEFAULT_SETTINGS, text, uploadIndex })),
+    startOver: () => apply(({ text }) => ({ ...DEFAULT_SETTINGS, text })),
     resetSettings: (keys) =>
       apply(() => Object.fromEntries(keys.map((key) => [key, DEFAULT_SETTINGS[key]]))),
-    addUpload: (picture) =>
-      set((state) => {
-        const uploads = [...state.uploads, picture]
-        const next: Settings = {
-          ...state.history.present,
-          ...NEUTRAL_POSITION,
-          art: 'upload',
-          uploadIndex: uploads.length - 1,
-        }
-        return { uploads, history: record(state.history, next) }
+    addUpload: (upload) =>
+      set(({ uploads, history }) => {
+        const next: Settings = { ...history.present, ...NEUTRAL_POSITION, art: upload.id }
+        return keepUploads(record(history, next), [...uploads, upload].slice(-MAX_PICTURES))
       }),
+    removeUpload: (id) =>
+      set(({ uploads, history }) =>
+        keepUploads(
+          history,
+          uploads.filter((upload) => upload.id !== id),
+        ),
+      ),
+    restoreUploads: (saved) => set(({ uploads }) => ({ uploads: [...saved, ...uploads] })),
   }
 })
+
+/** Steps that used a picture which is now gone fall back to the default one. */
+function keepUploads(history: History<Settings>, uploads: Upload[]) {
+  const kept = new Set(uploads.map(({ id }) => id))
+  const repair = (step: Settings): Settings =>
+    isUploadId(step.art) && !kept.has(step.art) ? { ...step, art: DEFAULT_SETTINGS.art } : step
+  return { uploads, history: mapHistory(history, repair) }
+}
 
 export const useSettings = () => useStudio((state) => state.history.present)
 export const useSetting = <K extends keyof Settings>(key: K): Settings[K] =>

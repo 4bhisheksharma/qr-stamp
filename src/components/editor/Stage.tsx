@@ -23,7 +23,7 @@ interface StageProps {
 
 export function Stage({ result, status, dropping }: StageProps) {
   return (
-    <div className={styles.stage}>
+    <div id="preview" className={styles.stage}>
       {result.state === 'ready' && (
         <>
           <Backdrop artwork={result.artwork} />
@@ -41,7 +41,7 @@ function Preview({ artwork, text }: { artwork: Artwork; text: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   // Only choices press the stamp. Sliders and typing change it continuously, so they do not.
   const look = useStudio(({ history: { present: s } }) =>
-    [s.art, s.uploadIndex, s.shape, s.ink, s.paper, s.frame, s.detail, s.spotlight].join(),
+    [s.art, s.shape, s.ink, s.paper, s.frame, s.detail, s.spotlight].join(),
   )
   usePressAnimation(frame, look)
 

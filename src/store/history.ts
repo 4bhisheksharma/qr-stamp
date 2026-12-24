@@ -28,6 +28,14 @@ export function record<T>(history: History<T>, next: T, editKey: string | null =
   }
 }
 
+/** Rewrites every step, for when something the steps refer to no longer exists. */
+export const mapHistory = <T>(history: History<T>, change: (step: T) => T): History<T> => ({
+  ...history,
+  past: history.past.map(change),
+  present: change(history.present),
+  future: history.future.map(change),
+})
+
 export const settle = <T>(history: History<T>): History<T> =>
   history.openEdit === null ? history : { ...history, openEdit: null }
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { getPainter, type Surface } from '../../core/canvas'
-import { PlusIcon } from './icons'
+import { CloseIcon, PlusIcon } from './icons'
 import styles from './PictureTile.module.css'
 
 const THUMBNAIL = 144
@@ -11,9 +11,18 @@ interface PictureTileProps {
   picture: Surface
   selected: boolean
   onSelect: () => void
+  /** Adds a remove button, for the person's own pictures. */
+  onRemove?: () => void
 }
 
-export function PictureTile({ name, label, picture, selected, onSelect }: PictureTileProps) {
+export function PictureTile({
+  name,
+  label,
+  picture,
+  selected,
+  onSelect,
+  onRemove,
+}: PictureTileProps) {
   const thumbnail = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -26,17 +35,30 @@ export function PictureTile({ name, label, picture, selected, onSelect }: Pictur
   }, [picture])
 
   return (
-    <label className={styles.tile} title={label}>
-      <input
-        type="radio"
-        className="visually-hidden"
-        name={name}
-        aria-label={label}
-        checked={selected}
-        onChange={onSelect}
-      />
-      <canvas ref={thumbnail} width={THUMBNAIL} height={THUMBNAIL} aria-hidden="true" />
-    </label>
+    <div className={styles.slot}>
+      <label className={styles.tile} title={label}>
+        <input
+          type="radio"
+          className="visually-hidden"
+          name={name}
+          aria-label={label}
+          checked={selected}
+          onChange={onSelect}
+        />
+        <canvas ref={thumbnail} width={THUMBNAIL} height={THUMBNAIL} aria-hidden="true" />
+      </label>
+      {onRemove && (
+        <button
+          type="button"
+          className={styles.remove}
+          aria-label={`Remove ${label.toLowerCase()}`}
+          title="Remove from this browser"
+          onClick={onRemove}
+        >
+          <CloseIcon />
+        </button>
+      )}
+    </div>
   )
 }
 

@@ -35,9 +35,15 @@
   .credit {
     position: absolute;
     top: 0;
-    left: 150px;
+    left: 200px;
     padding: 0;
     border: 0;
     line-height: 49px;
+  }
+}
+
+@media (max-height: 599px) and (min-width: 640px) and (max-width: 739px) {
+  .credit {
+    left: 56px;
   }
 }

@@ -7,7 +7,7 @@ import {
   SHAPES,
   type Option,
 } from '../config/options'
-import type { Settings } from '../config/settings'
+import { isUploadId, type Settings } from '../config/settings'
 
 type Random = () => number
 
@@ -32,7 +32,7 @@ export function randomizeLook(settings: Settings, random: Random = Math.random):
   const framed = FRAMES.filter((frame) => frame.value !== 'bare')
   return {
     // Someone's own picture is never swapped out for a sample.
-    art: settings.art === 'upload' ? 'upload' : pickOther(SAMPLES, settings.art, random),
+    art: isUploadId(settings.art) ? settings.art : pickOther(SAMPLES, settings.art, random),
     shape: pickOther(SHAPES, settings.shape, random),
     ink: pickOther(INKS, settings.ink, random),
     paper: pickOther(PAPERS, settings.paper, random),

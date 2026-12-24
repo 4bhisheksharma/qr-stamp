@@ -3,6 +3,12 @@
   gap: 8px;
 }
 
+.tiles[data-crowded='true'] {
+  --tile: 36px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .note {
   color: var(--muted);
 }
@@ -10,5 +16,23 @@
 @media (max-width: 1199px), (max-height: 599px) {
   .note {
     display: none;
+  }
+}
+
+/* Short windows have no spare height for a second row of tiles. */
+@media (max-height: 720px) {
+  .tiles[data-crowded='true'] {
+    --tile: 32px;
+    gap: 7px;
+  }
+
+  .tiles[data-crowded='true'] ~ .note {
+    display: none;
+  }
+}
+
+@media (max-height: 599px) and (min-width: 640px) {
+  .tiles[data-crowded='true'] {
+    grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
   }
 }

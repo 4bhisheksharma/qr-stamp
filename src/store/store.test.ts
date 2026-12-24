@@ -2,11 +2,14 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { SECTIONS, sectionInfo } from '../config/sections'
 import { DEFAULT_SETTINGS } from '../config/settings'
 import { createSurface } from '../core/canvas'
+import { MAX_PICTURES } from './savedPictures'
 import { createHistory } from './history'
 import { useStudio } from './studio'
 
 const studio = () => useStudio.getState()
 const settings = () => studio().history.present
+const upload = (id: string) =>
+  studio().addUpload({ id: `upload-${id}`, picture: createSurface(4, 4) })
 
 beforeEach(() => useStudio.setState({ history: createHistory(DEFAULT_SETTINGS), uploads: [] }))
 
@@ -37,12 +40,31 @@ describe('studio history', () => {
   })
 
   it('goes back to the earlier picture when an upload is undone', () => {
-    studio().addUpload(createSurface(4, 4))
-    studio().addUpload(createSurface(8, 8))
+    upload('one')
+    upload('two')
     studio().undo()
-    expect(studio().uploads[settings().uploadIndex].width).toBe(4)
+    expect(settings().art).toBe('upload-one')
     studio().undo()
     expect(settings().art).toBe('dunes')
+  })
+
+  it('leaves no step pointing at a removed picture', () => {
+    upload('one')
+    upload('two')
+    studio().removeUpload('upload-one')
+    expect(settings().art).toBe('upload-two')
+    studio().undo()
+    expect(settings().art).toBe('dunes')
+    studio().redo()
+    studio().removeUpload('upload-two')
+    expect(settings().art).toBe('dunes')
+  })
+
+  it('drops the oldest picture when there are too many', () => {
+    for (let i = 0; i <= MAX_PICTURES; i++) upload(String(i))
+    expect(studio().uploads).toHaveLength(MAX_PICTURES)
+    expect(studio().uploads[0].id).toBe('upload-1')
+    expect(settings().art).toBe(`upload-${MAX_PICTURES}`)
   })
 })
 
@@ -57,9 +79,7 @@ describe('studio actions', () => {
 
   it('has a reset for every setting a person can change', () => {
     const covered = SECTIONS.flatMap((section) => section.settings as readonly string[])
-    // The upload index only records which picture is loaded.
-    const expected = Object.keys(DEFAULT_SETTINGS).filter((key) => key !== 'uploadIndex')
-    expect(covered.toSorted()).toEqual(expected.toSorted())
+    expect(covered.toSorted()).toEqual(Object.keys(DEFAULT_SETTINGS).toSorted())
   })
 
   it('changes the whole look but keeps the link when randomising', () => {
@@ -73,9 +93,9 @@ describe('studio actions', () => {
   })
 
   it('never replaces an uploaded picture when randomising', () => {
-    studio().addUpload(createSurface(4, 4))
+    upload('mine')
     studio().randomize()
-    expect(settings().art).toBe('upload')
+    expect(settings().art).toBe('upload-mine')
   })
 
   it('keeps the link when starting over', () => {

@@ -1,3 +1,9 @@
+.slot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .tile {
   position: relative;
   display: block;
@@ -38,6 +44,47 @@
 .tile:has(input:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* Shown on the picture in use, or under the pointer, so it is never tapped by accident. */
+.remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soot);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--page);
+  cursor: pointer;
+}
+
+.remove svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* A larger target than the button looks. */
+.remove::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.slot:has(input:checked) .remove,
+.slot:focus-within .remove {
+  display: grid;
+}
+
+@media (hover: hover) {
+  .slot:hover .remove {
+    display: grid;
+  }
 }
 
 .upload {
