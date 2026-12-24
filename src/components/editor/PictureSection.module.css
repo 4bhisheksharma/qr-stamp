@@ -20,7 +20,7 @@
 }
 
 /* Short windows have no spare height for a second row of tiles. */
-@media (max-height: 720px) {
+@media (max-height: 780px) {
   .tiles[data-crowded='true'] {
     --tile: 32px;
     gap: 7px;

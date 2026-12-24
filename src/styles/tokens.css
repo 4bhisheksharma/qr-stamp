@@ -44,7 +44,7 @@
   --print: 166px;
 }
 
-@media (max-height: 720px) {
+@media (max-height: 780px) {
   :root {
     --control: 36px;
     --row: 26px;
