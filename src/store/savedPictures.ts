@@ -41,5 +41,9 @@ function write(pictures: SavedPicture[]): boolean {
 export const savePicture = (picture: SavedPicture): boolean =>
   write([...readSaved(), picture].slice(-MAX_PICTURES))
 
-export const forgetPicture = (id: UploadId): boolean =>
-  write(readSaved().filter((picture) => picture.id !== id))
+/** Deletes a picture. Returns false when it is still saved. */
+export function forgetPicture(id: UploadId): boolean {
+  const saved = readSaved()
+  const rest = saved.filter((picture) => picture.id !== id)
+  return rest.length === saved.length || write(rest)
+}

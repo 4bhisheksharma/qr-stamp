@@ -71,7 +71,8 @@ export const useStudio = create<StudioState>()((set) => {
           uploads.filter((upload) => upload.id !== id),
         ),
       ),
-    restoreUploads: (saved) => set(({ uploads }) => ({ uploads: [...saved, ...uploads] })),
+    restoreUploads: (saved) =>
+      set(({ uploads }) => ({ uploads: [...saved, ...uploads].slice(-MAX_PICTURES) })),
   }
 })
 

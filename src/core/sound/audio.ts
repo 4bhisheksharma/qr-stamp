@@ -1,17 +1,38 @@
 /** Shared by every sound. All sounds are synthesised, so there are no files to download. */
 
-let context: AudioContext | null = null
+interface Speaker {
+  context: AudioContext
+  /** Everything the page plays passes through here, so it can be silenced at once. */
+  volume: GainNode
+}
+
+let speaker: Speaker | null = null
+
+function openSpeaker(): Speaker {
+  const context = new AudioContext()
+  const volume = context.createGain()
+  volume.connect(context.destination)
+  return { context, volume }
+}
 
 /** Opening the audio system can take over 100 ms, so it is done ahead of time, while idle. */
 export function prepareAudio(): void {
-  context ??= new AudioContext()
+  speaker ??= openSpeaker()
 }
 
 /** The page's audio output. Browsers only let it start from a click, tap or key press. */
 export function getAudio(): AudioContext {
-  context ??= new AudioContext()
-  if (context.state === 'suspended') void context.resume()
+  speaker ??= openSpeaker()
+  const { context } = speaker
+  // Not only "suspended": iPhones also report "interrupted" after a call or a switch of app.
+  // Resuming can be refused until the next press, which then tries again.
+  if (context.state !== 'running') context.resume().catch(() => {})
   return context
+}
+
+/** Silences sounds that are already playing, such as a print run, or lets them be heard again. */
+export function setMuted(muted: boolean): void {
+  if (speaker) speaker.volume.gain.value = muted ? 0 : 1
 }
 
 const noiseByContext = new WeakMap<BaseAudioContext, AudioBuffer>()
@@ -39,7 +60,7 @@ interface Sound {
 export function createSynth(context: BaseAudioContext, volume: number) {
   const output = context.createGain()
   output.gain.value = volume
-  output.connect(context.destination)
+  output.connect(speaker?.context === context ? speaker.volume : context.destination)
 
   const envelope = ({ at, length, peak }: Sound) => {
     const gain = context.createGain()

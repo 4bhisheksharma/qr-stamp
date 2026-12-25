@@ -29,4 +29,9 @@
   .input {
     font-size: 16px;
   }
+
+  /* The hint has to fit the narrow field, and its size does not cause the zoom. */
+  .input::placeholder {
+    font-size: 0.6875rem;
+  }
 }

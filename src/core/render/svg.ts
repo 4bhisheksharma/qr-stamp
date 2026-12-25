@@ -99,7 +99,7 @@ function element(op: DrawOp, artUrl: string, scene: Scene): string {
     case 'text': {
       const anchor = ANCHORS[op.align]
       const family = escapeXml(fontStack(op.font))
-      return `<text x="${n(op.at.x)}" y="${n(op.at.y)}" text-anchor="${anchor}" font-family="${family}" font-weight="${op.font.weight}" font-size="${n(op.size)}" fill="${op.color}">${escapeXml(op.text)}</text>`
+      return `<text xml:space="preserve" x="${n(op.at.x)}" y="${n(op.at.y)}" text-anchor="${anchor}" font-family="${family}" font-weight="${op.font.weight}" font-size="${n(op.size)}" fill="${op.color}">${escapeXml(op.text)}</text>`
     }
   }
 }

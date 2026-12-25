@@ -14,6 +14,12 @@ type Random = () => number
 const pick = <T>(items: readonly T[], random: Random): T =>
   items[Math.floor(random() * items.length)]
 
+/** A new caption in place of one of ours. Words someone wrote, or cleared, are left alone. */
+function shuffleCaption(current: string, random: Random): string {
+  const others = RANDOM_CAPTIONS.filter((caption) => caption !== current)
+  return others.length < RANDOM_CAPTIONS.length ? pick(others, random) : current
+}
+
 /** Picks a different item from the current one, so every press visibly changes something. */
 function pickOther<T extends string>(
   options: readonly Option<T>[],
@@ -37,6 +43,6 @@ export function randomizeLook(settings: Settings, random: Random = Math.random):
     ink: pickOther(INKS, settings.ink, random),
     paper: pickOther(PAPERS, settings.paper, random),
     frame: pick(framed, random).value,
-    caption: pick(RANDOM_CAPTIONS, random),
+    caption: shuffleCaption(settings.caption, random),
   }
 }

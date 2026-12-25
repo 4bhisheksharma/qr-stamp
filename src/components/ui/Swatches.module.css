@@ -12,8 +12,9 @@
 
 .swatch {
   position: relative;
-  width: 24px;
-  height: 24px;
+  /* Shrinks to fit a narrow phone, and stays round. */
+  flex: 0 1 24px;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color);
   box-shadow: inset 0 0 0 1px rgb(22 25 29 / 0.18);
@@ -45,5 +46,12 @@
 @media (max-width: 1199px), (max-height: 599px) {
   .label {
     display: none;
+  }
+}
+
+/* The narrowest phones, upright or on their side */
+@media (max-width: 374px), (max-height: 599px) and (min-width: 640px) and (max-width: 739px) {
+  .row {
+    gap: 6px;
   }
 }

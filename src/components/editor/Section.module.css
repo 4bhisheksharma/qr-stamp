@@ -48,7 +48,9 @@
 }
 
 @media (max-height: 599px) and (min-width: 640px) {
+  /* The panel has the whole side of the screen to itself here. */
   .section {
+    max-height: none;
     padding-block: 4px;
   }
 }

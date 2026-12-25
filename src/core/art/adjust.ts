@@ -26,13 +26,14 @@ export function prepareArt(source: Surface, settings: ArtSettings): PreparedArt 
   const cover = Math.max(ART_SIZE / source.width, ART_SIZE / source.height) * settings.zoom
   const width = source.width * cover
   const height = source.height * cover
-  const reach = ART_SIZE / 2
+  // Far enough to bring any edge of the picture into view, however much it is zoomed.
+  const reach = (size: number) => Math.max(ART_SIZE, size - ART_SIZE) / 2
   painter.fillStyle = '#ffffff'
   painter.fillRect(0, 0, ART_SIZE, ART_SIZE)
   painter.drawImage(
     source,
-    (ART_SIZE - width) / 2 + settings.panX * reach,
-    (ART_SIZE - height) / 2 + settings.panY * reach,
+    (ART_SIZE - width) / 2 + settings.panX * reach(width),
+    (ART_SIZE - height) / 2 + settings.panY * reach(height),
     width,
     height,
   )

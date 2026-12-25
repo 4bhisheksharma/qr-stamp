@@ -53,5 +53,6 @@ describe('saved pictures', () => {
     vi.stubGlobal('localStorage', undefined)
     expect(readSaved()).toEqual([])
     expect(savePicture(picture(1))).toBe(false)
+    expect(forgetPicture('upload-1')).toBe(true)
   })
 })

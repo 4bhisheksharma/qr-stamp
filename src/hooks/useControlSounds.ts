@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { getAudio, prepareAudio } from '../core/sound/audio'
+import { getAudio, prepareAudio, setMuted } from '../core/sound/audio'
 import { isControlSound, playControl, playNotch } from '../core/sound/controls'
 import { useOutput } from '../store/output'
 
@@ -50,11 +50,13 @@ export function useControlSounds(): void {
       if (enabled()) getAudio()
     }
 
+    const stopWatching = useOutput.subscribe(({ sound }) => setMuted(!sound))
     document.addEventListener('pointerdown', warmUp, { once: true })
     document.addEventListener('click', onClick)
     document.addEventListener('change', onChange)
     document.addEventListener('input', onInput)
     return () => {
+      stopWatching()
       document.removeEventListener('pointerdown', warmUp)
       document.removeEventListener('click', onClick)
       document.removeEventListener('change', onChange)

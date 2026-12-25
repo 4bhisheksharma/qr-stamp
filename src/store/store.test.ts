@@ -60,6 +60,20 @@ describe('studio history', () => {
     expect(settings().art).toBe('dunes')
   })
 
+  it('has no undo step left once the only added picture is removed', () => {
+    upload('one')
+    studio().removeUpload('upload-one')
+    expect(studio().history.past).toHaveLength(0)
+    expect(studio().history.future).toHaveLength(0)
+  })
+
+  it('has no undo step for an edit that ends where it began', () => {
+    studio().adjust('caption', 'X')
+    studio().adjust('caption', DEFAULT_SETTINGS.caption)
+    studio().settle()
+    expect(studio().history.past).toHaveLength(0)
+  })
+
   it('drops the oldest picture when there are too many', () => {
     for (let i = 0; i <= MAX_PICTURES; i++) upload(String(i))
     expect(studio().uploads).toHaveLength(MAX_PICTURES)
@@ -92,10 +106,33 @@ describe('studio actions', () => {
       expect(after[key]).not.toBe(before[key])
   })
 
+  it('only shuffles captions of our own', () => {
+    const before = settings().caption
+    studio().randomize()
+    expect(settings().caption).not.toBe(before)
+    for (const caption of ['My own words', '']) {
+      studio().change({ caption })
+      studio().randomize()
+      expect(settings().caption).toBe(caption)
+    }
+  })
+
   it('never replaces an uploaded picture when randomising', () => {
     upload('mine')
     studio().randomize()
     expect(settings().art).toBe('upload-mine')
+  })
+
+  it('never holds more pictures than the limit after a restore', () => {
+    upload('new')
+    const picture = createSurface(4, 4)
+    const saved = Array.from({ length: MAX_PICTURES }, (_, i) => ({
+      id: `upload-${i}` as const,
+      picture,
+    }))
+    studio().restoreUploads(saved)
+    expect(studio().uploads).toHaveLength(MAX_PICTURES)
+    expect(studio().uploads.at(-1)?.id).toBe('upload-new')
   })
 
   it('keeps the link when starting over', () => {
