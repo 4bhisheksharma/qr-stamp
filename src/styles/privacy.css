@@ -1,0 +1,56 @@
+/* The privacy page. It is plain HTML, so that it can be read without JavaScript. */
+.top {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.home {
+  color: var(--ink);
+  font: 1.25rem/1 var(--font-sign);
+  text-decoration: none;
+}
+
+.policy {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.policy a,
+.home:hover {
+  color: var(--bad);
+}
+
+.policy a {
+  text-underline-offset: 3px;
+}
+
+.policy h1 {
+  font: 2rem/1.15 var(--font-sign);
+}
+
+.policy h2 {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+  font: 1.25rem/1.2 var(--font-sign);
+}
+
+.policy h3 {
+  margin: 20px 0 4px;
+  font-size: 1rem;
+}
+
+.policy .date {
+  margin: 6px 0 24px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.policy .summary {
+  margin-top: 16px;
+  font-weight: 700;
+}

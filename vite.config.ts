@@ -40,13 +40,15 @@ function ogMetaPlugin() {
     configResolved(config: { base: string }) {
       base = config.base.endsWith('/') ? config.base : `${config.base}/`
     },
-    transformIndexHtml(html: string) {
+    transformIndexHtml(html: string, { path }: { path: string }) {
       const origin = resolveSiteOrigin()
       const imageUrl = origin ? `${origin}${base}og-image.jpg` : `${base}og-image.jpg`
       const updated = html.replaceAll('content="/og-image.jpg"', `content="${imageUrl}"`)
       if (!origin) return updated
 
-      const pageUrl = `${origin}${base}`
+      // "/index.html" is the site itself, and "/privacy.html" is served as "/privacy".
+      const page = path.replace(/^\//, '').replace(/(index)?\.html$/, '')
+      const pageUrl = `${origin}${base}${page}`
       return {
         html: updated,
         tags: [
@@ -65,6 +67,7 @@ function ogMetaPlugin() {
 export default defineConfig({
   plugins: [react(), ogMetaPlugin()],
   worker: { format: 'es' },
+  build: { rolldownOptions: { input: ['index.html', 'privacy.html'] } },
   test: {
     environment: 'node',
     setupFiles: ['./src/test/setup.ts'],
