@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import styles from './App.module.css'
+import { ClosedTestDialog } from './components/editor/ClosedTestDialog'
 import { Credit } from './components/editor/Credit'
 import { DotsSection } from './components/editor/DotsSection'
 import { FrameSection } from './components/editor/FrameSection'
@@ -31,6 +32,7 @@ export function App() {
   const [active, setActive] = useState<SectionId>('link')
   const [settingUpSheet, setSettingUpSheet] = useState(false)
   const [touring, setTouring] = useState(false)
+  const [joiningTest, setJoiningTest] = useState(false)
   const printer = usePrinter()
   const sheet = useOutput((state) => state.sheet)
   const caption = useSetting('caption')
@@ -40,7 +42,7 @@ export function App() {
   const artwork = result.state === 'ready' ? result.artwork : null
   return (
     <div className={styles.app}>
-      <Header onHelp={() => setTouring(true)} />
+      <Header onHelp={() => setTouring(true)} onJoinTest={() => setJoiningTest(true)} />
       <main className={styles.workspace}>
         <div className={styles.tabs}>
           <SectionTabs active={active} onSelect={setActive} />
@@ -65,7 +67,7 @@ export function App() {
           />
         </div>
       </main>
-      <Credit />
+      <Credit onJoinTest={() => setJoiningTest(true)} />
       {settingUpSheet && artwork && (
         <SheetDialog
           artwork={artwork}
@@ -73,6 +75,7 @@ export function App() {
           onClose={() => setSettingUpSheet(false)}
         />
       )}
+      {joiningTest && <ClosedTestDialog onClose={() => setJoiningTest(false)} />}
       {touring && <Tour onShowSection={setActive} onClose={() => setTouring(false)} />}
       <Notice />
     </div>

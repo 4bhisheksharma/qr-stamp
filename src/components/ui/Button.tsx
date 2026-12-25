@@ -1,9 +1,12 @@
 import type { ComponentProps } from 'react'
 import styles from './Button.module.css'
 
-interface ButtonProps extends ComponentProps<'button'> {
+interface KeyStyle {
   variant?: 'primary' | 'secondary'
   size?: 'regular' | 'small'
+}
+
+interface ButtonProps extends KeyStyle, ComponentProps<'button'> {
   /** How the icon moves while the pointer is over the button. */
   iconMotion?: 'back' | 'forward' | 'spin' | 'shake'
 }
@@ -16,13 +19,26 @@ export function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], styles[size], className]
   return (
     <button
       type="button"
       {...props}
       data-motion={iconMotion}
-      className={classes.filter(Boolean).join(' ')}
+      className={keyClass({ variant, size }, className)}
     />
   )
+}
+
+/** Looks like a push key, but goes to another page. */
+export function ButtonLink({
+  variant = 'secondary',
+  size = 'regular',
+  className = '',
+  ...props
+}: KeyStyle & ComponentProps<'a'>) {
+  return <a {...props} className={keyClass({ variant, size }, className)} />
+}
+
+function keyClass({ variant, size }: Required<KeyStyle>, className: string): string {
+  return [styles.button, styles[variant], styles[size], className].filter(Boolean).join(' ')
 }

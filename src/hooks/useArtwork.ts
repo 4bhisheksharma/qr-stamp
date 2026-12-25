@@ -1,13 +1,13 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useMemo } from 'react'
 import { SAMPLES } from '../config/options'
 import { isUploadId } from '../config/settings'
 import { ART_SIZE, prepareArt, sampleModules } from '../core/art/adjust'
 import { getSampleArt } from '../core/art/samples'
 import type { Artwork } from '../core/export/artwork'
-import { loadPrintFonts } from '../core/export/fonts'
 import { createQrMatrix } from '../core/qr/matrix'
 import { buildScene } from '../core/scene/buildScene'
 import { useSettings, useStudio } from '../store/studio'
+import { usePrintFonts } from './usePrintFonts'
 
 export type ArtworkResult =
   { state: 'ready'; artwork: Artwork; text: string } | { state: 'empty' } | { state: 'too-long' }
@@ -58,19 +58,4 @@ export function useArtwork(): ArtworkResult {
       artwork: { scene, art: art.surface, moduleSize, modules: matrix.size, fontsReady },
     }
   }, [text, matrix, moduleBrightness, settings, art, fontsReady])
-}
-
-/** Printed text is measured while the scene is built, so it is rebuilt once the fonts arrive. */
-function usePrintFonts(): boolean {
-  const [ready, setReady] = useState(false)
-  useEffect(() => {
-    let active = true
-    void loadPrintFonts().then(() => {
-      if (active) setReady(true)
-    })
-    return () => {
-      active = false
-    }
-  }, [])
-  return ready
 }

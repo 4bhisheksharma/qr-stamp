@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { PAGE_SIZES, SHEET_LAYOUTS, STAMP_WIDTHS } from '../../config/options'
 import type { Artwork } from '../../core/export/artwork'
 import { layoutSheet, MIN_MODULE_MM } from '../../core/export/sheetLayout'
 import { renderSheet } from '../../core/export/sheetPreview'
 import { useOutput } from '../../store/output'
 import { Button } from '../ui/Button'
+import { Dialog } from '../ui/Dialog'
 import { Segmented } from '../ui/Segmented'
 import { Toggle } from '../ui/Toggle'
 import styles from './SheetDialog.module.css'
@@ -21,10 +22,6 @@ export function SheetDialog({ artwork, onPrint, onClose }: SheetDialogProps) {
   const { sheet, setSheet } = useOutput()
   const full = sheet.layout === 'full'
 
-  useEffect(() => {
-    dialog.current?.showModal()
-  }, [])
-
   const layout = useMemo(() => layoutSheet(sheet, artwork.scene), [sheet, artwork])
   const preview = useMemo(
     () => renderSheet(artwork, layout, sheet).toDataURL(),
@@ -33,10 +30,25 @@ export function SheetDialog({ artwork, onPrint, onClose }: SheetDialogProps) {
   const moduleMm = (artwork.moduleSize * layout.piece.width) / artwork.scene.width
 
   return (
-    <dialog ref={dialog} className={styles.dialog} aria-labelledby="sheet-title" onClose={onClose}>
-      <h2 id="sheet-title" className={styles.title}>
-        Set up your sheet
-      </h2>
+    <Dialog
+      ref={dialog}
+      title="Set up your sheet"
+      onClose={onClose}
+      actions={
+        <>
+          <Button onClick={() => dialog.current?.close()}>Cancel</Button>
+          <Button
+            variant="primary"
+            onClick={() => {
+              dialog.current?.close()
+              onPrint()
+            }}
+          >
+            Print sheet
+          </Button>
+        </>
+      }
+    >
       <div className={styles.body}>
         <div className={styles.options}>
           <Segmented
@@ -83,18 +95,6 @@ export function SheetDialog({ artwork, onPrint, onClose }: SheetDialogProps) {
         </div>
         <img className={styles.page} src={preview} alt="Preview of the printed page" />
       </div>
-      <div className={styles.actions}>
-        <Button onClick={() => dialog.current?.close()}>Cancel</Button>
-        <Button
-          variant="primary"
-          onClick={() => {
-            dialog.current?.close()
-            onPrint()
-          }}
-        >
-          Print sheet
-        </Button>
-      </div>
-    </dialog>
+    </Dialog>
   )
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { CLOSED_TEST, CLOSED_TEST_STAMP } from '../../config/closedTest'
 import { DETAILS, FRAMES, INKS, PAPERS, SAMPLES, SHAPES } from '../../config/options'
 import { composeFixture } from '../../test/fixtures'
 import { countReadable } from './decode'
@@ -29,6 +30,11 @@ describe('default artwork decodes back to its text', () => {
   )
 
   it.each(DETAILS)('$label detail', ({ value }) => expect(readable({ detail: value })).toBe(VIEWS))
+
+  it('the stamp that invites people to the closed test', () => {
+    expect(CLOSED_TEST_STAMP.text).toBe(CLOSED_TEST.url)
+    expect(readable(CLOSED_TEST_STAMP)).toBe(VIEWS)
+  })
 
   it('still flags dots that are too small to read', () => {
     for (const { value: art } of SAMPLES) {

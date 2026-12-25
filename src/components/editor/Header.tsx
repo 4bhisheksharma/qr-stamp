@@ -1,9 +1,11 @@
 import { BRAND } from '../../config/brand'
+import { CLOSED_TEST } from '../../config/closedTest'
 import { useOutput } from '../../store/output'
 import { useStudio } from '../../store/studio'
 import { Button } from '../ui/Button'
 import {
   HelpIcon,
+  PhoneIcon,
   RedoIcon,
   ResetIcon,
   ShuffleIcon,
@@ -13,7 +15,12 @@ import {
 } from '../ui/icons'
 import styles from './Header.module.css'
 
-export function Header({ onHelp }: { onHelp: () => void }) {
+interface HeaderProps {
+  onHelp: () => void
+  onJoinTest: () => void
+}
+
+export function Header({ onHelp, onJoinTest }: HeaderProps) {
   const canUndo = useStudio((state) => state.history.past.length > 0)
   const canRedo = useStudio((state) => state.history.future.length > 0)
   const { undo, redo, randomize, startOver } = useStudio.getState()
@@ -23,6 +30,15 @@ export function Header({ onHelp }: { onHelp: () => void }) {
     <header className={styles.header}>
       <img src="/favicon.svg" alt="" width="26" height="26" />
       <h1 className={styles.name}>{BRAND.name}</h1>
+      <Button
+        className={styles.join}
+        onClick={onJoinTest}
+        aria-label={CLOSED_TEST.action}
+        title="Help test the Android app"
+      >
+        <PhoneIcon />
+        <span className={styles.joinText}>{CLOSED_TEST.action}</span>
+      </Button>
       <Button onClick={onHelp} aria-label="How to use" title="How to use">
         <HelpIcon />
       </Button>

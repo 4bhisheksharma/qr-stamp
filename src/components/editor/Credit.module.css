@@ -6,6 +6,23 @@
   text-align: center;
 }
 
+.credit .join {
+  display: none;
+}
+
+.join svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The header has no room for this button's words on a phone. */
+@media (max-width: 560px) {
+  .credit .join {
+    display: flex;
+    margin: 3px auto 8px;
+  }
+}
+
 .heart {
   display: inline-block;
 }
@@ -49,7 +66,7 @@
 }
 
 /* Only the links fit beside the header's buttons here. */
-@media (max-height: 599px) and (min-width: 640px) and (max-width: 819px) {
+@media (max-height: 599px) and (min-width: 640px) and (max-width: 859px) {
   .lead {
     display: none;
   }

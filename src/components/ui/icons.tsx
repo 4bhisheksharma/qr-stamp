@@ -68,3 +68,8 @@ export const SoundOffIcon = () => (
     <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM16 9.5l5 5M21 9.5l-5 5" />
   </Icon>
 )
+export const PhoneIcon = () => (
+  <Icon>
+    <path d="M8.5 3h7A1.5 1.5 0 0 1 17 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5v-15A1.5 1.5 0 0 1 8.5 3ZM11 18h2" />
+  </Icon>
+)

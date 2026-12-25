@@ -1,0 +1,52 @@
+.body {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.stamp {
+  /* Holds its place until it is drawn, and leaves room for the text on a short screen. */
+  height: min(360px, 100dvh - 310px);
+  max-width: 100%;
+  aspect-ratio: 600 / 740;
+  filter: drop-shadow(0 1px 2px rgb(22 25 29 / 0.25)) drop-shadow(0 10px 18px rgb(22 25 29 / 0.24));
+}
+
+.stamp[data-ready='true'] {
+  animation: press 420ms var(--spring);
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.05) rotate(-2deg);
+  }
+}
+
+.link {
+  color: var(--tomato);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-underline-offset: 3px;
+}
+
+/* Too short to stack, so the stamp stands beside the text. */
+@media (max-height: 599px) and (min-width: 480px) {
+  .body {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    justify-items: start;
+    column-gap: 20px;
+  }
+
+  .stamp {
+    grid-area: 1 / 1 / span 2;
+    height: min(360px, 100dvh - 180px);
+  }
+
+  .link {
+    align-self: start;
+    text-align: left;
+  }
+}

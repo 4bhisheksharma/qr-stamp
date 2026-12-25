@@ -21,7 +21,24 @@
   }
 }
 
+@media (max-width: 859px), (max-height: 599px) and (max-width: 1199px) {
+  .joinText {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .text {
+    display: none;
+  }
+}
+
+/* The credit line has the button on phones, where there is room for its words. */
 @media (max-width: 560px) {
+  .header .join {
+    display: none;
+  }
+
   .header {
     gap: 7px;
   }
@@ -33,13 +50,9 @@
   .name {
     font-size: 0.9375rem;
   }
-
-  .text {
-    display: none;
-  }
 }
 
-/* No room for the name beside six buttons, so the logo stands in for it. */
+/* No room for the name beside the buttons, so the logo stands in for it. */
 @media (max-width: 439px), (max-height: 599px) and (min-width: 640px) and (max-width: 739px) {
   .name {
     visibility: hidden;
